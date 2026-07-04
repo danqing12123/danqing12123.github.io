@@ -1,0 +1,39 @@
+[OK] Dev server at http://localhost:5500 is alive
+
+═══ 测试: C2 门控逻辑 ═══
+  [PASS]  C2 初始化 / 钩子可用
+  [PASS]  C2 门控 / Day60 在DOM（被门控）
+  [PASS]  C2 Day21+Day45 已标记
+  [PASS]  C2 门控 / Day60 解锁
+
+═══ 测试: C2 → D1 ═══
+  [PASS]  C2→D1 / 转场成功
+
+═══ 测试: C2 → D3 ═══
+  [PASS]  C2→D3 / 转场成功
+
+═══ 测试: D1 → D2 (9 clicks → confirm) ═══
+  [PASS]  D1 初始化 / pressure=0
+  [FAIL]  D1→D2 / confirm 按钮出现 (9 clicks)
+
+═══ 测试: D1 → D3 (5 clicks → give up) ═══
+  [PASS]  D1→D3 / giveUp 按钮出现 (5 clicks)
+  [FAIL]  D1→D3 / 转场成功
+
+═══ 测试: D2 → A1 ═══
+  [PASS]  D2 / 输入框出现
+  [PASS]  D2→A1 / restart 按钮出现
+  [FAIL]  D2→A1 / 转场成功
+
+═══ 测试: D3 → A1 ═══
+  [PASS]  D3→A1 / restart 按钮出现
+  [FAIL]  D3→A1 / 转场成功
+
+══════════════════════════════════════════════════
+  11/15 通过  (4 失败)
+══════════════════════════════════════════════════
+
+  ❌ D1→D2 / confirm 按钮出现 (9 clicks)
+  ❌ D1→D3 / 转场成功
+  ❌ D2→A1 / 转场成功
+  ❌ D3→A1 / 转场成功

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "F:\ÁúÏº\ÄÚÈİ\Claw\the-last-bet\test_transitions_acceptance.py", line 10, in <module>
+    sys.stdout.reconfigure(encoding="utf-8")
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'reconfigure'

@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 20mm 18mm; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #222;
+    max-width: 100%;
+  }
+  h1 { font-size: 22px; border-bottom: 2px solid #333; padding-bottom: 8px; margin-top: 0; page-break-before: avoid; }
+  h2 { font-size: 18px; border-bottom: 1px solid #999; padding-bottom: 4px; margin-top: 28px; page-break-before: always; }
+  h3 { font-size: 15px; margin-top: 22px; color: #444; page-break-before: avoid; }
+  h4 { font-size: 14px; margin-top: 18px; color: #555; page-break-before: avoid; }
+  h5 { font-size: 13px; margin-top: 14px; color: #666; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 11px; page-break-inside: avoid; }
+  th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; font-weight: bold; }
+  tr:nth-child(even) td { background: #fafafa; }
+  code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; font-size: 12px; }
+  pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; font-size: 11px; line-height: 1.5; page-break-inside: avoid; }
+  pre code { background: none; padding: 0; }
+  blockquote { border-left: 3px solid #999; margin: 10px 0; padding: 6px 14px; color: #555; background: #f9f9f9; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 20px 0; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 2px 0; }
+  strong { color: #111; }
+</style>
+</head>
+<body>
+<h1 id="《最后的赌注》-脑机接口手术交互故事剧本（执行版）">《最后的赌注》— 脑机接口手术交互故事剧本（执行版）</h1>
+<h1 id=""></h1>
+<h2 id="前言">前言</h2>
+<h1 id="-1"></h1>
+<blockquote>
+<p><strong>版本</strong>：V2.0 执行版
+<strong>日期</strong>：2026-05-28
+<strong>作者</strong>：hn + 北辰薇
+<strong>媒介</strong>：SVG网页交互动画（全部画面用 SVG + Canvas 实现，无实拍镜头）
+<strong>参考</strong>：清华/华山医院脑机接口临床案例、Neuralink 手术流程
+<strong>总场景数</strong>：18个 Scene（含子场景）
+<strong>核心交互技术</strong>：GSAP + Canvas 2D + SVG + Web Audio API + Hammer.js
+#
+<strong>Scene ID 命名规则</strong>：</p>
+<ul>
+<li><code>SCENE_Ax</code> = 铺垫章节（A1<del>A3，对应原第1</del>3幕）</li>
+<li><code>SCENE_Bx</code> = 手术章节（B1<del>B5，对应原第4</del>5幕）</li>
+<li><code>SCENE_Cx</code> = 康复章节（C1<del>C3，对应原第6</del>7幕）</li>
+<li><code>SCENE_Dx</code> = 结局章节（D1=二次手术，D2=结局A，D3=结局B）</li>
+<li>子场景用后缀：如 <code>SCENE_A3a</code>（医生办公室）、<code>SCENE_A3b</code>（家里饭桌）、<code>SCENE_A3c</code>（独自查资料）</li>
+</ul>
+<h1 id="-2"></h1>
+</blockquote>
+<hr>
+<h2 id="核心设定">核心设定</h2>
+<h1 id="-3"></h1>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>主角</strong></td>
+<td>林辰，32岁，高空坠落导致 C4 高位截瘫，脖子以下完全失去知觉。瘫痪第3年。</td>
+</tr>
+<tr>
+<td><strong>叙事视角</strong></td>
+<td>第三视角（用户是旁观者，但交互时&quot;成为&quot;林辰）</td>
+</tr>
+<tr>
+<td><strong>核心冲突</strong></td>
+<td>不是&quot;做不做手术&quot;，而是&quot;如果手术失败，我连现在这点尊严都没有了&quot;——他要赌上最后的可能性。</td>
+</tr>
+<tr>
+<td><strong>真实参考</strong></td>
+<td>复旦大学附属华山医院 NEO 系统（2024）、清华/华山医院脑机接口临床试验、Neuralink 手术流程</td>
+</tr>
+<tr>
+<td>#</td>
+<td></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="场景总览表">场景总览表</h2>
+<h1 id="-4"></h1>
+<table>
+<thead>
+<tr>
+<th>Scene ID</th>
+<th>名称</th>
+<th>功能</th>
+<th>剧本时间</th>
+<th>操作时长</th>
+<th>核心交互</th>
+<th>下一场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SCENE_A1</code></td>
+<td>坠落</td>
+<td>起因，情感底色</td>
+<td>3年前事发当天</td>
+<td>约2分钟</td>
+<td>拼图还原事故</td>
+<td>→ <code>SCENE_A2</code></td>
+</tr>
+<tr>
+<td><code>SCENE_A2</code></td>
+<td>1073天</td>
+<td>现状展示，引出脑机接口</td>
+<td>瘫痪第1073天</td>
+<td>约3分钟</td>
+<td>横向滑动 + 点击新闻</td>
+<td>→ <code>SCENE_A3</code></td>
+</tr>
+<tr>
+<td><code>SCENE_A3</code></td>
+<td>犹豫（入口）</td>
+<td>决策拉扯，选择先去哪个场景</td>
+<td>手术前2个月</td>
+<td>—</td>
+<td>三选一入口</td>
+<td>→ <code>SCENE_A3a/b/c</code></td>
+</tr>
+<tr>
+<td><code>SCENE_A3a</code></td>
+<td>医生办公室</td>
+<td>期望值管理</td>
+<td>同上</td>
+<td>约2分钟</td>
+<td>滑杆控制期望值</td>
+<td>三场景全完成 → <code>SCENE_B1</code></td>
+</tr>
+<tr>
+<td><code>SCENE_A3b</code></td>
+<td>家里饭桌</td>
+<td>家庭博弈</td>
+<td>同上</td>
+<td>约2分钟</td>
+<td>点击选择回应</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>SCENE_A3c</code></td>
+<td>独自查资料</td>
+<td>信息筛选</td>
+<td>同上</td>
+<td>约3分钟</td>
+<td>拖拽卡片匹配</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>SCENE_B1</code></td>
+<td>手术日·进手术室</td>
+<td>高潮前奏，纯感受</td>
+<td>手术当天 7:30</td>
+<td>约1分钟</td>
+<td>无操作，纯环境音</td>
+<td>→ <code>SCENE_B2</code></td>
+</tr>
+<tr>
+<td><code>SCENE_B2</code></td>
+<td>手术日·头架固定</td>
+<td>局麻忍耐</td>
+<td>手术当天 8:00</td>
+<td>约2分钟</td>
+<td>长按忍耐进度条</td>
+<td>→ <code>SCENE_B3</code></td>
+</tr>
+<tr>
+<td><code>SCENE_B3</code></td>
+<td>手术日·开颅</td>
+<td>钻骨窗 + 意外1</td>
+<td>手术当天 8:15</td>
+<td>约3分钟</td>
+<td>滑动开颅 + 快速止血点击</td>
+<td>→ <code>SCENE_B4</code></td>
+</tr>
+<tr>
+<td><code>SCENE_B4</code></td>
+<td>手术·电极植入</td>
+<td>核心交互 + 意外2</td>
+<td>手术当天 8:45</td>
+<td>约4分钟</td>
+<td>滑杆控深度 + 呼吸节奏游戏</td>
+<td>→ <code>SCENE_B5</code></td>
+</tr>
+<tr>
+<td><code>SCENE_B5</code></td>
+<td>手术·骨瓣复位</td>
+<td>意外3 + 缝合</td>
+<td>手术当天 9:30</td>
+<td>约3分钟</td>
+<td>镊子夹碎骨片</td>
+<td>→ <code>SCENE_C1</code></td>
+</tr>
+<tr>
+<td><code>SCENE_C1</code></td>
+<td>第一次&quot;动&quot;</td>
+<td>假胜利（转折点）</td>
+<td>术后第7天</td>
+<td>约3分钟</td>
+<td>长按意念 + 波形反馈</td>
+<td>→ <code>SCENE_C2</code></td>
+</tr>
+<tr>
+<td><code>SCENE_C2</code></td>
+<td>康复蒙太奇</td>
+<td>快进，信号漂移 + 选择</td>
+<td>术后第21~90天</td>
+<td>约5分钟</td>
+<td>滑动时间轴 + 滑杆校准/握力</td>
+<td>→ <code>SCENE_D1</code> 或 <code>SCENE_D3</code></td>
+</tr>
+<tr>
+<td><code>SCENE_D1</code></td>
+<td>二次手术</td>
+<td>心理战</td>
+<td>术后第91天</td>
+<td>约3分钟</td>
+<td>心理压力点击</td>
+<td>→ <code>SCENE_D2</code></td>
+</tr>
+<tr>
+<td><code>SCENE_D2</code></td>
+<td>结局A</td>
+<td>真的赢了</td>
+<td>术后第180天</td>
+<td>约1分钟</td>
+<td>用户输入最后一句话</td>
+<td>🔴 终点</td>
+</tr>
+<tr>
+<td><code>SCENE_D3</code></td>
+<td>结局B</td>
+<td>和解</td>
+<td>术后第180天</td>
+<td>约1分钟</td>
+<td>纯观赏</td>
+<td>🔴 终点</td>
+</tr>
+<tr>
+<td>#</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="逐场景详细剧本">逐场景详细剧本</h2>
+<h1 id="-5"></h1>
+<hr>
+<h3 id="scene_a1：坠落（铺垫·起因）">SCENE_A1：坠落（铺垫·起因）</h3>
+<h1 id="-6"></h1>
+<h2 id="剧本时间：3年前，事发当天-操作时长：约2分钟-弧线标签：弧线：铺垫-1-起因--画面描述：-屏幕被分割成碎片（类似打碎的玻璃），碎片上是事故相关的模糊画面：脚手架、雨、手机响了没接、然后砰（画面震一下，碎片飞散）。--交互逻辑：-用户需要拼回一张完整的画面（拼图交互）。每拼对一块，闪回多一段。---拼对第1块-→-闪回：雨中的工地---拼对第2块-→-闪回：手机响了，他没接---拼对第3块-→-闪回：脚手架松动---拼对第4块-→-闪回：砰画面震，碎片全部飞散---全部拼完-→-画面定格：icu，林辰躺在病床上，医生在跟家属说话（听不清）--choice-point-装饰性（拼图完成自动进入，无分支）--内心独白（文字浮层，定格画面出现时）：--他们说我以后脖子以下都动不了了。我说没事，我本来就不爱动。他们哭了。--结尾：黑屏，字幕第1天。→-自动转场-scene_a2--交互公式：-拼图完成判定：碎片中心点距离目标中心--snapdistance20px-→-snap-全部碎片-snapped-→-触发定格动画（gsap-timeline）→-2秒后自动转场--完成标准：---✅-4块拼图可交互拼回---✅-每拼对一块触发对应闪回（canvas-闪回片段--css-filter-sepia）---✅-全部拼完定格-icu-画面---✅-内心独白文字正确显示---✅-自动转场到-scene_a2--技术实现：---canvas-碎片拼图系统（碎片随机位置--snap-检测）---gsap-控制碎片飞入飞散动画---闪回片段用-css-filter-sepia--快速切帧-"><strong>剧本时间</strong>：3年前，事发当天
+<strong>操作时长</strong>：约2分钟
+<strong>弧线标签</strong>：<code>[弧线：铺垫-1 起因]</code>
+#
+<strong>画面描述</strong>：
+屏幕被分割成碎片（类似打碎的玻璃），碎片上是事故相关的模糊画面：脚手架、雨、手机响了没接、然后&quot;砰&quot;（画面震一下，碎片飞散）。
+#
+<strong>交互逻辑</strong>：
+用户需要<strong>拼回一张完整的画面</strong>（拼图交互）。每拼对一块，闪回多一段。
+- 拼对第1块 → 闪回：雨中的工地
+- 拼对第2块 → 闪回：手机响了，他没接
+- 拼对第3块 → 闪回：脚手架松动
+- 拼对第4块 → 闪回：&quot;砰&quot;——画面震，碎片全部飞散
+- 全部拼完 → 画面定格：ICU，林辰躺在病床上，医生在跟家属说话（听不清）
+#
+<strong>[CHOICE POINT] 装饰性</strong>（拼图完成自动进入，无分支）
+#
+<strong>内心独白</strong>（文字浮层，定格画面出现时）：
+&gt; &quot;他们说我以后脖子以下都动不了了。我说没事，我本来就不爱动。他们哭了。&quot;
+#
+<strong>结尾</strong>：黑屏，字幕&quot;第1天&quot;。→ 自动转场 <code>SCENE_A2</code>
+#
+<strong>交互公式</strong>：
+<code>拼图完成判定：碎片中心点距离目标中心 &lt; snapDistance(20px) → snap 全部碎片 snapped → 触发定格动画（GSAP timeline）→ 2秒后自动转场</code>
+#
+<strong>完成标准</strong>：
+- ✅ 4块拼图可交互拼回
+- ✅ 每拼对一块触发对应闪回（Canvas 闪回片段 + CSS filter sepia）
+- ✅ 全部拼完定格 ICU 画面
+- ✅ 内心独白文字正确显示
+- ✅ 自动转场到 <code>SCENE_A2</code>
+#
+<strong>技术实现</strong>：
+- Canvas 碎片拼图系统（碎片随机位置 + snap 检测）
+- GSAP 控制碎片飞入/飞散动画
+- 闪回片段用 CSS filter sepia + 快速切帧
+#</h2>
+<h3 id="scene_a2：1073天（铺垫·现状）">SCENE_A2：1073天（铺垫·现状）</h3>
+<h1 id="-7"></h1>
+<h2 id="剧本时间：瘫痪第1073天，手术前3个月-操作时长：约3分钟-弧线标签：弧线：铺垫-2-现状展示--画面描述：-用一镜到底的方式展示林辰的一天。屏幕是一个横向滚动的长画布，用户横向滑动浏览，每滑一段--几小时。--滑动区间内容：---滑动区间--内容--画面细节-----------------------------0-20--早上7点，护工来翻身、换尿布--林辰看天花板，眼神空洞---20-40--上午，妈妈来送饭，喂饭--两人都不怎么说话，只有咀嚼声---40-60--下午，刷手机--突然停下来看到一条新闻：脑机接口让瘫痪患者站起来了，他（眼球）停顿了---60-80--晚上，护工下班--他一个人，天花板上的水渍痕迹（他看了1073遍）---80-100--深夜--他眨眼两次（呼叫护工）帮我查一下那个脑机接口。---交互逻辑：---在下午那段（40-60-区间），新闻标题出现时，用户需要点击放大才能继续滑动---放大后显示真实新闻截图（参考清华华山医院案例，用-canvas-绘制仿制，避免版权）---关键转折：护工帮他查完，把平板转过来屏幕上是一张手术风险告知书的截图，密密麻麻的小字--choice-point-装饰性（点击放大是必经步骤，无分支）--结尾：-林辰闭上眼。字幕如果是你，你敢吗？→-自动转场-scene_a3--交互公式：-intersectionobserver-检测当前区间-→-进入-40-60-区间-→-暂停滚动-→-显示新闻标题（可点击）-点击新闻-→-放大动画（gsap-scale--opacity）→-显示风险告知书（canvas-绘制）-点击继续按钮-→-恢复滚动-→-滑动到-80-100-→-自动触发结尾字幕--完成标准：---✅-横向滑动流畅，5个区间正确触发-intersectionobserver---✅-新闻标题点击放大交互正常---✅-风险告知书截图正确显示（canvas-绘制密密麻麻小字，增强压迫感）---✅-结尾字幕--自动转场到-scene_a3--技术实现：---css-scroll-snap-type-x-mandatory-横向滚动---intersectionobserver-检测当前区间---新闻截图用-canvas-绘制仿制（避免版权问题）---风险告知书用-canvas-绘制密密麻麻小字（增强压迫感）-"><strong>剧本时间</strong>：瘫痪第1073天，手术前3个月
+<strong>操作时长</strong>：约3分钟
+<strong>弧线标签</strong>：<code>[弧线：铺垫-2 现状展示]</code>
+#
+<strong>画面描述</strong>：
+用<strong>一镜到底</strong>的方式展示林辰的一天。屏幕是一个横向滚动的长画布，用户横向滑动浏览，每滑一段 = 几小时。
+#
+<strong>滑动区间内容</strong>：
+#
+| 滑动区间 | 内容 | 画面细节 |
+|---------|------|----------|
+| 0-20% | 早上7点，护工来翻身、换尿布 | 林辰看天花板，眼神空洞 |
+| 20-40% | 上午，妈妈来送饭，喂饭 | 两人都不怎么说话，只有咀嚼声 |
+| 40-60% | 下午，刷手机 | 突然停下来——看到一条新闻：&quot;脑机接口让瘫痪患者站起来了&quot;，他（眼球）停顿了 |
+| 60-80% | 晚上，护工下班 | 他一个人，天花板上的水渍痕迹（他看了1073遍） |
+| 80-100% | 深夜 | 他眨眼两次（呼叫护工）——&quot;帮我查一下那个脑机接口。&quot; |
+#
+<strong>交互逻辑</strong>：
+- 在&quot;下午&quot;那段（40-60% 区间），新闻标题出现时，用户需要<strong>点击放大</strong>才能继续滑动
+- 放大后显示真实新闻截图（参考清华/华山医院案例，用 Canvas 绘制仿制，避免版权）
+- 关键转折：护工帮他查完，把平板转过来——屏幕上是一张<strong>手术风险告知书</strong>的截图，密密麻麻的小字
+#
+<strong>[CHOICE POINT] 装饰性</strong>（点击放大是必经步骤，无分支）
+#
+<strong>结尾</strong>：
+林辰闭上眼。字幕&quot;如果是你，你敢吗？&quot;→ 自动转场 <code>SCENE_A3</code>
+#
+<strong>交互公式</strong>：
+<code>IntersectionObserver 检测当前区间 → 进入 40-60% 区间 → 暂停滚动 → 显示新闻标题（可点击） 点击新闻 → 放大动画（GSAP scale + opacity）→ 显示风险告知书（Canvas 绘制） 点击&quot;继续&quot;按钮 → 恢复滚动 → 滑动到 80-100% → 自动触发结尾字幕</code>
+#
+<strong>完成标准</strong>：
+- ✅ 横向滑动流畅，5个区间正确触发 <code>IntersectionObserver</code>
+- ✅ 新闻标题点击放大交互正常
+- ✅ 风险告知书截图正确显示（Canvas 绘制密密麻麻小字，增强压迫感）
+- ✅ 结尾字幕 + 自动转场到 <code>SCENE_A3</code>
+#
+<strong>技术实现</strong>：
+- CSS <code>scroll-snap-type: x mandatory</code> 横向滚动
+- <code>IntersectionObserver</code> 检测当前区间
+- 新闻截图用 Canvas 绘制仿制（避免版权问题）
+- 风险告知书用 Canvas 绘制密密麻麻小字（增强压迫感）
+#</h2>
+<h3 id="scene_a3：犹豫（入口场景）">SCENE_A3：犹豫（入口场景）</h3>
+<h1 id="-8"></h1>
+<h2 id="剧本时间：手术前2个月-操作时长：取决于用户浏览顺序（全部看完约7分钟）-弧线标签：弧线：铺垫-3-决策拉扯--画面描述：-分三个子场景，用户点击选择先看哪个（顺序不影响结局，但影响后续对话的语气和-state-字段累积）。--choice-point-门控性（选择顺序记录在-statevisitorder，影响医生在-scene_b4-的画外音语气）---可选入口--跳转到--说明---------------------------点击医生办公室--→-scene_a3a--先了解医学现实---点击家里饭桌--→-scene_a3b--先感受家庭压力---点击独自查资料--→-scene_a3c--先自己做功课---汇合条件：-三个子场景全部浏览完毕后（检测-statevisitorderlength--3），自动转场到-scene_b1（手术日）。--状态记录：---statevisitorderpushabc--记录访问顺序---statescenesvisitedabc--true--记录是否已访问---stateallscenesvisited--statescenesvisiteda--statescenesvisitedb--statescenesvisitedc-"><strong>剧本时间</strong>：手术前2个月
+<strong>操作时长</strong>：取决于用户浏览顺序（全部看完约7分钟）
+<strong>弧线标签</strong>：<code>[弧线：铺垫-3 决策拉扯]</code>
+#
+<strong>画面描述</strong>：
+分三个子场景，用户<strong>点击选择先看哪个</strong>（顺序不影响结局，但影响后续对话的语气和 state 字段累积）。
+#
+<strong>[CHOICE POINT] 门控性</strong>（选择顺序记录在 <code>state.visitOrder[]</code>，影响医生在 <code>SCENE_B4</code> 的画外音语气）
+#
+| 可选入口 | 跳转到 | 说明 |
+|---------|--------|------|
+| 点击&quot;医生办公室&quot; | → <code>SCENE_A3a</code> | 先了解医学现实 |
+| 点击&quot;家里饭桌&quot; | → <code>SCENE_A3b</code> | 先感受家庭压力 |
+| 点击&quot;独自查资料&quot; | → <code>SCENE_A3c</code> | 先自己做功课 |
+#
+<strong>汇合条件</strong>：
+三个子场景全部浏览完毕后（检测 <code>state.visitOrder.length === 3</code>），自动转场到 <code>SCENE_B1</code>（手术日）。
+#
+<strong>状态记录</strong>：
+- <code>state.visitOrder.push(&quot;a&quot;|&quot;b&quot;|&quot;c&quot;)</code> — 记录访问顺序
+- <code>state.scenesVisited.a/b/c = true</code> — 记录是否已访问
+- <code>state.allScenesVisited = state.scenesVisited.a &amp;&amp; state.scenesVisited.b &amp;&amp; state.scenesVisited.c</code>
+#</h2>
+<h4 id="scene_a3a：医生办公室">SCENE_A3a：医生办公室</h4>
+<h1 id="-9"></h1>
+<h2 id="条件：无论从哪个入口来，内容一致（无差异开场）--画面：医生坐在办公桌后，面前是林辰的-mri-片子。--医生画外音--文字：--手术成功率大概70，但成功的意思是有信号，不保证你能动多少。电极植入后，有些人能动手指，有些人只能动一点点。还有30信号不好，或者感染，或者电极移位。--交互逻辑：滑杆控制期望值---滑杆左--低期望（我只想动一根手指）---滑杆右--高期望（我想站起来）---拉高（70）→-医生摇头：你的期望值太高了。---拉低（30）→-医生说：那来做什么？---正确操作：拉到中间（30-70）→-医生点头：对，这就是现实。--状态记录：---stateexpectationlevel--滑杆值0-100---stateexpectationcorrect--true（拉到中间才算通过）--choice-point-装饰性（期望值滑杆是必经交互，但不同位置只影响医生动画，不影响后续分支）--交互公式：-滑杆值-realtime-检测：---if-value--70-→-显示医生摇头动画--文字你的期望值太高了---if-value--30-→-显示医生皱眉动画--文字那来做什么？---if-30-≤-value-≤-70-→-显示医生点头动画--文字对，这就是现实--解锁确认按钮-点击确认-→-记录-stateexpectationlevel-→-返回-scene_a3-入口--完成标准：---✅-滑杆控制期望值，反馈正确（摇头皱眉点头）---✅-医生动画（svg-头像，五官独立路径）正确触发---✅-必须拉到中间（30-70）才能解锁确认按钮---✅-点击确认后正确记录-state-并返回-scene_a3--技术实现：---自定义滑杆（divtrack--divthumb--hammerjs-pan）---医生摇头点头用-css-动画（svg-头像，五官独立路径）---文字逐字打印效果（typewriter，canvas-或-css）-"><strong>条件</strong>：无论从哪个入口来，内容一致（无差异开场）
+#
+<strong>画面</strong>：医生坐在办公桌后，面前是林辰的 MRI 片子。
+#
+<strong>医生画外音 + 文字</strong>：
+&gt; &quot;手术成功率大概70%，但&#39;成功&#39;的意思是有信号，不保证你能动多少。电极植入后，有些人能动手指，有些人只能动一点点。还有30%……信号不好，或者感染，或者电极移位。&quot;
+#
+<strong>交互逻辑</strong>：<strong>滑杆控制&quot;期望值&quot;</strong>
+- 滑杆左 = 低期望（&quot;我只想动一根手指&quot;）
+- 滑杆右 = 高期望（&quot;我想站起来&quot;）
+- 拉高（&gt;70%）→ 医生摇头：&quot;你的期望值太高了。&quot;
+- 拉低（&lt;30%）→ 医生说：&quot;那来做什么？&quot;
+- **正确操作**：拉到中间（30%-70%）→ 医生点头：&quot;对，这就是现实。&quot;
+#
+**状态记录**：
+- <code>state.expectationLevel = 滑杆值(0-100)</code>
+- <code>state.expectationCorrect = true</code>（拉到中间才算通过）
+#
+**[CHOICE POINT] 装饰性**（期望值滑杆是必经交互，但不同位置只影响医生动画，不影响后续分支）
+#
+**交互公式**：
+<code>滑杆值 realtime 检测：   if value &gt; 70 → 显示&quot;医生摇头&quot;动画 + 文字&quot;你的期望值太高了&quot;   if value &lt; 30 → 显示&quot;医生皱眉&quot;动画 + 文字&quot;那来做什么？&quot;   if 30 ≤ value ≤ 70 → 显示&quot;医生点头&quot;动画 + 文字&quot;对，这就是现实&quot; + 解锁&quot;确认&quot;按钮 点击&quot;确认&quot; → 记录 state.expectationLevel → 返回 SCENE_A3 入口</code>
+#
+**完成标准**：
+- ✅ 滑杆控制期望值，反馈正确（摇头/皱眉/点头）
+- ✅ 医生动画（SVG 头像，五官独立路径）正确触发
+- ✅ 必须拉到中间（30%-70%）才能解锁&quot;确认&quot;按钮
+- ✅ 点击&quot;确认&quot;后正确记录 state 并返回 <code>SCENE_A3</code>
+#
+<strong>技术实现</strong>：
+- 自定义滑杆（div.track + div.thumb + Hammer.js pan）
+- 医生摇头/点头用 CSS 动画（SVG 头像，五官独立路径）
+- 文字逐字打印效果（typewriter，Canvas 或 CSS）
+#</h2>
+<h4 id="scene_a3b：家里饭桌">SCENE_A3b：家里饭桌</h4>
+<h1 id="-10"></h1>
+<h2 id="条件：如果-stateexpectationlevel--70（高期望），妈妈的话更尖锐；否则正常语气。--画面：饭桌，妈妈、妹妹、林辰（轮椅）。饭菜摆着，没人动筷子。--妈妈：你现在已经这样了，为什么还要去冒险？万一手术失败了，感染了呢？--妹妹（支持）：妈，他连翻身都做不到。现在有个机会，哪怕只有一点点可能--交互逻辑：点击选择回应（林辰用眼球追踪打字，用户帮他选句子）--choice-point-装饰性（三个选项影响-statechosenwords-和妈妈妹妹的后续态度，但不改变分支路径）---选择--效果--state-记录----------------------------我不想连累你们。--妈妈哭，妹妹沉默--statechosenwords--不想连累---如果我能动一点，你们就不用24小时守着了。--妹妹支持，妈妈沉默--statechosenwords--不想麻烦你们---不说话（默认，超时5秒）--沉默5秒，妹妹打破：哥，你自己想清楚。--statechosenwords--沉默---交互公式：-显示三个选项卡片（css-grid）-点击选项-→-触发对应角色动画（妈妈哭妹妹握拳沉默）-超时5秒未选-→-自动选沉默--触发妹妹打破沉默动画-点击返回-→-记录-statechosenwords-→-返回-scene_a3-入口--完成标准：---✅-三个选项可点击，反馈正确---✅-每个选项触发对应角色动画（妈妈哭：css-流泪动画；妹妹支持：拳头握紧动画）---✅-超时默认处理正确（5秒自动选沉默）---✅-点击返回后正确记录-state-并返回-scene_a3--技术实现：---三个选项卡片（css-grid），点击后触发对应动画---妈妈哭：css-流泪动画（伪元素--gsap）---妹妹支持：拳头握紧动画（svg-路径--gsap）---超时检测：settimeout5000-"><strong>条件</strong>：如果 <code>state.expectationLevel &gt; 70</code>（高期望），妈妈的话更尖锐；否则正常语气。
+#
+<strong>画面</strong>：饭桌，妈妈、妹妹、林辰（轮椅）。饭菜摆着，没人动筷子。
+#
+<strong>妈妈</strong>：&quot;你现在已经这样了，为什么还要去冒险？万一手术失败了，感染了呢？&quot;
+#
+<strong>妹妹</strong>（支持）：&quot;妈，他连翻身都做不到。现在有个机会，哪怕只有一点点可能……&quot;
+#
+<strong>交互逻辑</strong>：<strong>点击选择回应</strong>（林辰用眼球追踪打字，用户帮他选句子）
+#
+<strong>[CHOICE POINT] 装饰性</strong>（三个选项影响 <code>state.chosenWords</code> 和妈妈/妹妹的后续态度，但不改变分支路径）
+#
+| 选择 | 效果 | state 记录 |
+|------|------|------------|
+| &quot;我不想连累你们。&quot; | 妈妈哭，妹妹沉默 | <code>state.chosenWords = &quot;不想连累&quot;</code> |
+| &quot;如果我能动一点，你们就不用24小时守着了。&quot; | 妹妹支持，妈妈沉默 | <code>state.chosenWords = &quot;不想麻烦你们&quot;</code> |
+| 不说话（默认，超时5秒） | 沉默5秒，妹妹打破：&quot;哥，你自己想清楚。&quot; | <code>state.chosenWords = &quot;沉默&quot;</code> |
+#
+<strong>交互公式</strong>：
+<code>显示三个选项卡片（CSS Grid） 点击选项 → 触发对应角色动画（妈妈哭/妹妹握拳/沉默） 超时5秒未选 → 自动选&quot;沉默&quot; + 触发妹妹打破沉默动画 点击&quot;返回&quot; → 记录 state.chosenWords → 返回 SCENE_A3 入口</code>
+#
+<strong>完成标准</strong>：
+- ✅ 三个选项可点击，反馈正确
+- ✅ 每个选项触发对应角色动画（妈妈哭：CSS 流泪动画；妹妹支持：拳头握紧动画）
+- ✅ 超时默认处理正确（5秒自动选&quot;沉默&quot;）
+- ✅ 点击&quot;返回&quot;后正确记录 state 并返回 <code>SCENE_A3</code>
+#
+<strong>技术实现</strong>：
+- 三个选项卡片（CSS Grid），点击后触发对应动画
+- 妈妈哭：CSS 流泪动画（伪元素 + GSAP）
+- 妹妹支持：拳头握紧动画（SVG 路径 + GSAP）
+- 超时检测：<code>setTimeout(5000)</code>
+#</h2>
+<h4 id="scene_a3c：独自查资料（深夜）">SCENE_A3c：独自查资料（深夜）</h4>
+<h1 id="-11"></h1>
+<h2 id="条件：如果-statechosenwords--不想麻烦你们（选了积极选项），则卡片匹配难度降低（失败容忍度更高）；否则正常难度。--画面：深夜，林辰的房间。平板屏幕亮着，显示论文报道列表（canvas-绘制眼球光标移动效果，模拟他在用眼球追踪浏览）。--交互逻辑：筛选信息---左边：失败案例卡片堆（红色边框）---右边：成功案例卡片堆（绿色边框）---用户需要把相关卡片拖到中间的我的情况区域做匹配---匹配逻辑：拖入的卡片会自动比对（简单关键词匹配：c4截瘫、高位截瘫）---匹配完成后，系统给出一个概率：像你这种情况，有效概率约55--状态记录：---statecardsmatched--拖入卡片数量---statesuccessprobability--55（固定值，基于真实案例统计：c4截瘫患者脑机接口有效性约50-60）--choice-point-装饰性（卡片匹配是信息呈现，不影响后续分支；但-statesuccessprobability-会被-scene_c2-引用）--交互公式：-drag--drop-事件：---拖入卡片到我的情况区域-→-判定卡片类型（成功失败案例）---匹配成功-→-卡片变半透明--文字已匹配---全部卡片处理完（或点击完成按钮）→-显示概率-→-记录-statesuccessprobability-→-返回-scene_a3--完成标准：---✅-左右卡片可拖拽到中间区域（html5-drag--drop--触摸事件）---✅-匹配完成后正确显示概率（canvas-绘制眼球光标增强沉浸感）---✅-眼球光标动画流畅（canvas-绘制，模拟眼球追踪）---✅-点击返回后正确记录-state-并返回-scene_a3--技术实现：---html5-drag--drop--触摸事件（移动端兼容）---卡片用-div--css-边框颜色区分（红色失败，绿色成功）---概率计算：固定55（基于真实案例统计，c4截瘫患者脑机接口有效性约50-60）---canvas-绘制眼球光标（模拟眼球追踪）-"><strong>条件</strong>：如果 <code>state.chosenWords === &quot;不想麻烦你们&quot;</code>（选了积极选项），则卡片匹配难度降低（失败容忍度更高）；否则正常难度。
+#
+<strong>画面</strong>：深夜，林辰的房间。平板屏幕亮着，显示论文/报道列表（Canvas 绘制眼球光标移动效果，模拟他在用眼球追踪浏览）。
+#
+<strong>交互逻辑</strong>：<strong>筛选信息</strong>
+- 左边：&quot;失败案例&quot;卡片堆（红色边框）
+- 右边：&quot;成功案例&quot;卡片堆（绿色边框）
+- 用户需要把相关卡片拖到中间的&quot;我的情况&quot;区域做匹配
+- 匹配逻辑：拖入的卡片会自动比对（简单关键词匹配：C4截瘫、高位截瘫）
+- 匹配完成后，系统给出一个<strong>概率</strong>：&quot;像你这种情况，有效概率约55%&quot;
+#
+<strong>状态记录</strong>：
+- <code>state.cardsMatched = 拖入卡片数量</code>
+- <code>state.successProbability = 55</code>（固定值，基于真实案例统计：C4截瘫患者脑机接口有效性约50-60%）
+#
+<strong>[CHOICE POINT] 装饰性</strong>（卡片匹配是信息呈现，不影响后续分支；但 <code>state.successProbability</code> 会被 <code>SCENE_C2</code> 引用）
+#
+<strong>交互公式</strong>：
+<code>Drag &amp; Drop 事件：   拖入卡片到&quot;我的情况&quot;区域 → 判定卡片类型（成功/失败案例）   匹配成功 → 卡片变半透明 + 文字&quot;已匹配&quot;   全部卡片处理完（或点击&quot;完成&quot;按钮）→ 显示概率 → 记录 state.successProbability → 返回 SCENE_A3</code>
+#
+<strong>完成标准</strong>：
+- ✅ 左右卡片可拖拽到中间区域（HTML5 Drag &amp; Drop + 触摸事件）
+- ✅ 匹配完成后正确显示概率（Canvas 绘制眼球光标增强沉浸感）
+- ✅ 眼球光标动画流畅（Canvas 绘制，模拟眼球追踪）
+- ✅ 点击&quot;返回&quot;后正确记录 state 并返回 <code>SCENE_A3</code>
+#
+<strong>技术实现</strong>：
+- HTML5 Drag &amp; Drop + 触摸事件（移动端兼容）
+- 卡片用 div + CSS 边框颜色区分（红色=失败，绿色=成功）
+- 概率计算：固定55%（基于真实案例统计，C4截瘫患者脑机接口有效性约50-60%）
+- Canvas 绘制眼球光标（模拟眼球追踪）
+#</h2>
+<h4 id="scene_a3-汇合逻辑">SCENE_A3 汇合逻辑</h4>
+<h1 id="-12"></h1>
+<h2 id="检测条件：-js-if-statescenesvisiteda--statescenesvisitedb--statescenesvisitedc-----三个子场景全部浏览完毕----根据-state-累积数据，生成决定前的独白---generatefinalmonologuestate----自动转场到-scene_b1---transitiontoscene_b1----决定前的独白（根据-state-生成）：---如果-stateexpectationcorrect--true-且-statechosenwords--沉默-→-独白：我准备好了。---如果-stateexpectationcorrect--false（没拉到中间就点了确认，强制修正过）→-独白：我真的知道会怎样吗？---如果-statechosenwords--沉默-→-独白：连话都不想说了，还做什么手术。--交互：用户替他做决定长按屏幕（想好了需要按住3秒，松手就取消）。3秒到-→-屏幕亮起，显示明天8点，手术室见。→-转场-scene_b1--交互公式：-touchstart--mousedown-→-启动计时器（3000ms）---→-canvas-绘制环形进度（3秒填满）---→-文字提示：按住3秒确认决定-touchend--mouseup-→-取消计时器-→-进度归零-→-文字提示：你犹豫了-计时器到3秒-→-进度满-→-屏幕闪白-→-显示明天8点，手术室见-→-2秒后转场-scene_b1--完成标准：---✅-长按3秒判定正确（touchstartmousedown-启动，touchendmouseup-取消）---✅-环形进度正确显示（canvas-绘制，3秒填满）---✅-松手取消正确（进度归零，文字提示你犹豫了）---✅-3秒到后正确触发转场（屏幕闪白--文字--2秒后转场）-"><strong>检测条件</strong>：
+<code>js if (state.scenesVisited.a &amp;&amp; state.scenesVisited.b &amp;&amp; state.scenesVisited.c) {   // 三个子场景全部浏览完毕   // 根据 state 累积数据，生成&quot;决定前的独白&quot;   generateFinalMonologue(state);   // 自动转场到 SCENE_B1   transitionTo(&#39;SCENE_B1&#39;); } </code>
+#
+<strong>决定前的独白</strong>（根据 <code>state</code> 生成）：
+- 如果 <code>state.expectationCorrect === true</code> 且 <code>state.chosenWords !== &quot;沉默&quot;</code> → 独白：&quot;我准备好了。&quot;
+- 如果 <code>state.expectationCorrect === false</code>（没拉到中间就点了确认，强制修正过）→ 独白：&quot;我真的知道会怎样吗？&quot;
+- 如果 <code>state.chosenWords === &quot;沉默&quot;</code> → 独白：&quot;连话都不想说了，还做什么手术。&quot;
+#
+<strong>交互</strong>：用户替他做决定——<strong>长按屏幕</strong>（&quot;想好了&quot;需要按住3秒，松手就取消）。3秒到 → 屏幕亮起，显示&quot;明天8点，手术室见&quot;。→ 转场 <code>SCENE_B1</code>
+#
+<strong>交互公式</strong>：
+<code>touchstart / mousedown → 启动计时器（3000ms）   → Canvas 绘制环形进度（3秒填满）   → 文字提示：&quot;按住3秒确认决定&quot; touchend / mouseup → 取消计时器 → 进度归零 → 文字提示：&quot;你犹豫了&quot; 计时器到3秒 → 进度满 → 屏幕闪白 → 显示&quot;明天8点，手术室见&quot; → 2秒后转场 SCENE_B1</code>
+#
+<strong>完成标准</strong>：
+- ✅ 长按3秒判定正确（touchstart/mousedown 启动，touchend/mouseup 取消）
+- ✅ 环形进度正确显示（Canvas 绘制，3秒填满）
+- ✅ 松手取消正确（进度归零，文字提示&quot;你犹豫了&quot;）
+- ✅ 3秒到后正确触发转场（屏幕闪白 + 文字 + 2秒后转场）
+#</h2>
+<h3 id="scene_b1：手术日·进手术室（高潮·前奏）">SCENE_B1：手术日·进手术室（高潮·前奏）</h3>
+<h1 id="-13"></h1>
+<h2 id="剧本时间：手术当天，早上730-操作时长：约1分钟（无操作，纯感受）-弧线标签：弧线：高潮-1-手术开始前奏--画面描述：-用户视角变成林辰的视角躺在推床上，天花板掠过手术室走廊的灯（灯从远到近，速度渐慢），然后手术室的门打开，无影灯亮起（画面过曝05秒）。--环境音（web-audio-api-合成）：---轮子滚动声（低频隆隆）---口罩说话声（听不清，像水底说话）---金属器械碰撞声（清脆，高频）--交互：用户不需要操作，纯感受（类似坐过山车前的等待感）。持续时间约15秒，然后自动进入-scene_b2。--交互公式：-自动转场：settimeout15000-→-transitiontoscene_b2-期间：canvas-绘制走廊灯掠过效果（灯光间距渐窄，模拟接近）------web-audio-api-合成环境音（噪声--低频振荡器）------无用户操作输入--完成标准：---✅-走廊灯掠过效果正确（canvas-绘制，灯光间距渐窄）---✅-环境音正确合成并播放（web-audio-api，低频高频混合）---✅-15秒后自动转场到-scene_b2---✅-无用户操作输入（纯感受）--技术实现：---canvas-绘制走廊灯掠过效果（灯光间距渐窄，模拟接近）---web-audio-api-合成环境音（噪声--低频振荡器）---gsap-控制自动转场（15秒后）-"><strong>剧本时间</strong>：手术当天，早上7:30
+<strong>操作时长</strong>：约1分钟（无操作，纯感受）
+<strong>弧线标签</strong>：<code>[弧线：高潮-1 手术开始前奏]</code>
+#
+<strong>画面描述</strong>：
+用户视角变成<strong>林辰的视角</strong>——躺在推床上，天花板掠过手术室走廊的灯（灯从远到近，速度渐慢），然后手术室的门打开，无影灯亮起（画面过曝0.5秒）。
+#
+<strong>环境音</strong>（Web Audio API 合成）：
+- 轮子滚动声（低频隆隆）
+- 口罩说话声（听不清，像水底说话）
+- 金属器械碰撞声（清脆，高频）
+#
+<strong>交互</strong>：用户<strong>不需要操作</strong>，纯感受（类似坐过山车前的等待感）。持续时间约15秒，然后自动进入 <code>SCENE_B2</code>。
+#
+<strong>交互公式</strong>：
+<code>自动转场：setTimeout(15000) → transitionTo(&#39;SCENE_B2&#39;) 期间：Canvas 绘制走廊灯掠过效果（灯光间距渐窄，模拟接近）      Web Audio API 合成环境音（噪声 + 低频振荡器）      无用户操作输入</code>
+#
+<strong>完成标准</strong>：
+- ✅ 走廊灯掠过效果正确（Canvas 绘制，灯光间距渐窄）
+- ✅ 环境音正确合成并播放（Web Audio API，低频+高频混合）
+- ✅ 15秒后自动转场到 <code>SCENE_B2</code>
+- ✅ 无用户操作输入（纯感受）
+#
+<strong>技术实现</strong>：
+- Canvas 绘制走廊灯掠过效果（灯光间距渐窄，模拟接近）
+- Web Audio API 合成环境音（噪声 + 低频振荡器）
+- GSAP 控制自动转场（15秒后）
+#</h2>
+<h3 id="scene_b2：手术日·头架固定（高潮·上）">SCENE_B2：手术日·头架固定（高潮·上）</h3>
+<h1 id="-14"></h1>
+<h2 id="剧本时间：手术当天，早上800-操作时长：约2分钟-弧线标签：弧线：高潮-2-手术进行中--画面描述：-头顶视角，金属头架的虚影（半透明）从上方慢慢降下来。--文字提示（渐显）：--会在头部固定一个立体框架，有点像牙科椅子，但更紧。局麻，你醒着。--交互逻辑：长按屏幕忍耐---头架接触到皮肤的瞬间（进度到30），屏幕开始震动（css-vibrate-api-或动画模拟）-痛感模拟（红色脉冲波纹从接触点扩散）---用户需要长按屏幕忍耐（类似-scene_a3-结尾的决定，但这次是忍，进度条增长更慢）---进度条缓慢增长（比-scene_a3-更慢，模拟很难忍）---松手-→-你动了，重新开始固定（stateb2_failcount，失败3次后医生降低难度）---成功忍耐（进度条100）→-头架固定完成，画面稳定（红色脉冲消失）--状态记录：---stateb2_failcount--失败次数（初始0，失败1，成功则重置）---stateb2_difficultyreduced--是否降低了难度（失败3次后--true，进度条增长速度-x2）--交互公式：-touchstart--mousedown-→-启动进度增长计时器---进度增长速度：basespeed--03frame（很慢）---if-stateb2_difficultyreduced-→-speed--basespeed--2---进度到30-→-触发痛感模拟（canvas-红色脉冲波纹--css-震动动画）---进度到100-→-头架固定完成-→-转场-scene_b3-touchend--mouseup-→-进度归零-→-stateb2_failcount---if-stateb2_failcount--3-→-stateb2_difficultyreduced--true-→-文字提示医生：别紧张，我们慢一点。-进度增长加快--完成标准：---✅-头架虚影下降动画正确（css-animation--gsap）---✅-接触瞬间（30进度）红色脉冲--震动正确触发---✅-长按进度条缓慢增长（basespeed--03frame）---✅-松手重置正确（进度归零--failcount）---✅-失败3次后难度降低正确（speed-x2--医生提示文字）---✅-成功（100进度）后正确转场到-scene_b3--技术实现：---长按检测：touchstart--setinterval-增长进度条---痛感模拟：canvas-红色脉冲波纹（ctxarc--shadowblur）---屏幕震动：css-animation-shake-01s-infinite---进度条：canvas-环形进度，增长-speed--03frame（很慢）-"><strong>剧本时间</strong>：手术当天，早上8:00
+<strong>操作时长</strong>：约2分钟
+<strong>弧线标签</strong>：<code>[弧线：高潮-2 手术进行中]</code>
+#
+<strong>画面描述</strong>：
+头顶视角，金属头架的虚影（半透明）从上方慢慢降下来。
+#
+<strong>文字提示</strong>（渐显）：
+&gt; &quot;会在头部固定一个立体框架，有点像牙科椅子，但更紧。局麻，你醒着。&quot;
+#
+<strong>交互逻辑</strong>：<strong>长按屏幕忍耐</strong>
+- 头架接触到皮肤的瞬间（进度到30%），屏幕开始震动（CSS <code>vibrate</code> API 或动画模拟）+ 痛感模拟（红色脉冲波纹从接触点扩散）
+- 用户需要<strong>长按屏幕忍耐</strong>（类似 <code>SCENE_A3</code> 结尾的决定，但这次是&quot;忍&quot;，进度条增长更慢）
+- 进度条缓慢增长（比 <code>SCENE_A3</code> 更慢，模拟&quot;很难忍&quot;）
+- <strong>松手</strong> → &quot;你动了，重新开始固定&quot;（<code>state.B2_failCount++</code>，失败3次后医生降低难度）
+- 成功忍耐（进度条100%）→ 头架固定完成，画面稳定（红色脉冲消失）
+#
+<strong>状态记录</strong>：
+- <code>state.B2_failCount</code> — 失败次数（初始0，失败+1，成功则重置）
+- <code>state.B2_difficultyReduced</code> — 是否降低了难度（失败3次后 = true，进度条增长速度 x2）
+#
+<strong>交互公式</strong>：
+<code>touchstart / mousedown → 启动进度增长计时器   进度增长速度：baseSpeed = 0.3%/frame（很慢）   if (state.B2_difficultyReduced) → speed = baseSpeed * 2   进度到30% → 触发痛感模拟（Canvas 红色脉冲波纹 + CSS 震动动画）   进度到100% → 头架固定完成 → 转场 SCENE_B3 touchend / mouseup → 进度归零 → state.B2_failCount++   if (state.B2_failCount &gt;= 3) → state.B2_difficultyReduced = true → 文字提示&quot;医生：&#39;别紧张，我们慢一点。&#39; 进度增长加快&quot;</code>
+#
+<strong>完成标准</strong>：
+- ✅ 头架虚影下降动画正确（CSS animation + GSAP）
+- ✅ 接触瞬间（30%进度）红色脉冲 + 震动正确触发
+- ✅ 长按进度条缓慢增长（baseSpeed = 0.3%/frame）
+- ✅ 松手重置正确（进度归零 + failCount++）
+- ✅ 失败3次后难度降低正确（speed x2 + 医生提示文字）
+- ✅ 成功（100%进度）后正确转场到 <code>SCENE_B3</code>
+#
+<strong>技术实现</strong>：
+- 长按检测：touchstart + setInterval 增长进度条
+- 痛感模拟：Canvas 红色脉冲波纹（<code>ctx.arc</code> + <code>shadowBlur</code>）
+- 屏幕震动：CSS <code>animation: shake 0.1s infinite</code>
+- 进度条：Canvas 环形进度，增长 speed = 0.3%/frame（很慢）
+#</h2>
+<h3 id="scene_b3：手术日·开颅（高潮·上）">SCENE_B3：手术日·开颅（高潮·上）</h3>
+<h1 id="-15"></h1>
+<h2 id="剧本时间：手术当天，早上815-操作时长：约3分钟-弧线标签：弧线：高潮-2-手术进行中--画面描述：-头顶视图（透过林辰的眼睛看自己的头顶，半透明皮肤--骨骼层）。骨骼上标注钻头位置（红色圆点）。--文字提示：--现在要开一个硬币大小的骨窗。局麻下能感觉到震动和压力，但不会太痛。大概3分钟。--交互逻辑：-1-滑动移除骨瓣：先用钻头（声音--震动），然后骨瓣松动，用户拖拽骨瓣向一侧移开-2-拖拽过程中，突然--choice-point-分支性（意外1触发后，止血成功失败影响-statebleedingfixed，后续-scene_b5-意外3的难度会受影响）--意外1：出血量比预期多（剧本设计，增加紧张感）---画面闪红（canvas-红色半透明覆盖层）---警报声起（web-audio-高频正弦波）---医生画外音（急促）：止血钳！压迫止血！---用户需要快速点击屏幕止血（类似急救互动）-----点对位置（骨窗边缘）→-止血进度增长-----点错位置-→-按偏了，血喷更多（画面红色扩散更大）---止血成功后-→-画面恢复，但林辰的生命体征图（右下角小窗）显示心率升高---止血失败（10秒内未成功）→-医生画外音：先压迫，继续手术。（statebleedingfixed--false，影响后续）--状态记录：---statebleedingfixed--意外1是否一次成功（truefalse）---stateheartrate--生命体征（止血成功后--升高，失败--持续高危）--交互公式：-钻头动画：canvas-绘制圆形骨窗，逐步挖空（clearrect）→-耗时约30秒（自动，无需用户操作）-骨瓣拖拽：html5-drag--drop，snap-到侧边-→-用户操作---拖拽完成-→-触发-意外1（100-触发）------意外1：止血点击交互---画面显示3个止血点（骨窗边缘，随机位置）---用户快速点击止血点-→-每个点需要连续点击5次才能压住---连续点击正确-→-止血进度-333---点错位置（非止血点）→-画面红色扩散--文字按偏了，血喷更多---10秒内完成3个点-→-止血成功-→-statebleedingfixed--true---10秒内未完成-→-止血失败-→-statebleedingfixed--false--医生画外音先压迫，继续手术-止血成功-→-画面恢复--生命体征图显示心率升高-→-转场-scene_b4--完成标准：---✅-钻头挖空骨窗动画正确（canvas，逐步-clearrect）---✅-骨瓣可拖拽移除（html5-drag--drop，snap-到侧边）---✅-意外1触发（100-触发，无遗漏）---✅-快速点击止血交互正确（3个止血点，每个需连续点击5次）---✅-点错位置反馈正确（画面红色扩散--文字按偏了）---✅-止血成功失败判定正确（10秒时限）---✅-止血成功后画面恢复--心率显示正确---✅-正确转场到-scene_b4--技术实现：---钻头动画：canvas-绘制圆形骨窗，逐步挖空（clearrect）---骨瓣拖拽：html5-drag--drop，snap-到侧边---意外1：canvas-红色粒子系统（模拟流血），用户点击位置判断（ctxispointinpath）---生命体征图：canvas-实时绘制心率曲线（随止血进度变化）-"><strong>剧本时间</strong>：手术当天，早上8:15
+<strong>操作时长</strong>：约3分钟
+<strong>弧线标签</strong>：<code>[弧线：高潮-2 手术进行中]</code>
+#
+<strong>画面描述</strong>：
+头顶视图（透过林辰的眼睛看自己的头顶，半透明皮肤 + 骨骼层）。骨骼上标注钻头位置（红色圆点）。
+#
+<strong>文字提示</strong>：
+&gt; &quot;现在要开一个硬币大小的骨窗。局麻下能感觉到震动和压力，但不会太痛。大概3分钟。&quot;
+#
+<strong>交互逻辑</strong>：
+1. <strong>滑动移除骨瓣</strong>：先用钻头（声音 + 震动），然后骨瓣松动，用户<strong>拖拽骨瓣向一侧移开</strong>
+2. 拖拽过程中，突然——
+#
+<strong>[CHOICE POINT] 分支性</strong>（意外1触发后，止血成功/失败影响 <code>state.bleedingFixed</code>，后续 <code>SCENE_B5</code> 意外3的难度会受影响）
+#
+<strong>意外1：出血量比预期多</strong>（剧本设计，增加紧张感）
+- 画面闪红（Canvas 红色半透明覆盖层）
+- 警报声起（Web Audio 高频正弦波）
+- 医生画外音（急促）：&quot;止血钳！压迫止血！&quot;
+- 用户需要<strong>快速点击屏幕止血</strong>（类似急救互动）
+  - 点对位置（骨窗边缘）→ 止血进度增长
+  - 点错位置 → &quot;按偏了，血喷更多&quot;（画面红色扩散更大）
+- 止血成功后 → 画面恢复，但林辰的生命体征图（右下角小窗）显示心率升高
+- 止血失败（10秒内未成功）→ 医生画外音：&quot;先压迫，继续手术。&quot;（state.bleedingFixed = false，影响后续）
+#
+<strong>状态记录</strong>：
+- <code>state.bleedingFixed</code> — 意外1是否一次成功（true/false）
+- <code>state.heartRate</code> — 生命体征（止血成功后 = 升高，失败 = 持续高危）
+#
+<strong>交互公式</strong>：
+<code>钻头动画：Canvas 绘制圆形骨窗，逐步挖空（clearRect）→ 耗时约30秒（自动，无需用户操作） 骨瓣拖拽：HTML5 Drag &amp; Drop，snap 到侧边 → 用户操作   拖拽完成 → 触发 意外1（100% 触发）      意外1：止血点击交互   画面显示3个止血点（骨窗边缘，随机位置）   用户快速点击止血点 → 每个点需要连续点击5次才能&quot;压住&quot;   连续点击正确 → 止血进度 +33.3%   点错位置（非止血点）→ 画面红色扩散 + 文字&quot;按偏了，血喷更多&quot;   10秒内完成3个点 → 止血成功 → state.bleedingFixed = true   10秒内未完成 → 止血失败 → state.bleedingFixed = false + 医生画外音&quot;先压迫，继续手术&quot; 止血成功 → 画面恢复 + 生命体征图显示心率升高 → 转场 SCENE_B4</code>
+#
+<strong>完成标准</strong>：
+- ✅ 钻头挖空骨窗动画正确（Canvas，逐步 clearRect）
+- ✅ 骨瓣可拖拽移除（HTML5 Drag &amp; Drop，snap 到侧边）
+- ✅ 意外1触发（100% 触发，无遗漏）
+- ✅ 快速点击止血交互正确（3个止血点，每个需连续点击5次）
+- ✅ 点错位置反馈正确（画面红色扩散 + 文字&quot;按偏了&quot;）
+- ✅ 止血成功/失败判定正确（10秒时限）
+- ✅ 止血成功后画面恢复 + 心率显示正确
+- ✅ 正确转场到 <code>SCENE_B4</code>
+#
+<strong>技术实现</strong>：
+- 钻头动画：Canvas 绘制圆形骨窗，逐步挖空（<code>clearRect</code>）
+- 骨瓣拖拽：HTML5 Drag &amp; Drop，snap 到侧边
+- 意外1：Canvas 红色粒子系统（模拟流血），用户点击位置判断（<code>ctx.isPointInPath</code>）
+- 生命体征图：Canvas 实时绘制心率曲线（随止血进度变化）
+#</h2>
+<h3 id="scene_b4：手术·电极植入（高潮·下）">SCENE_B4：手术·电极植入（高潮·下）</h3>
+<h1 id="-16"></h1>
+<h2 id="剧本时间：手术当天，早上845-操作时长：约4分钟-弧线标签：弧线：高潮-3-手术核心--画面描述：-大脑表面特写（粉色，有血管搏动），一根微电极从顶部缓缓下降（类似-neuralink-手术机器人）。--文字提示：--现在植入电极。会在运动皮层放16个电极点，每个比头发丝还细。你需要配合，我们找信号最好的位置。--交互逻辑：滑杆控制植入深度（参考真实流程）---滑杆上--浅，下--深---太浅（深度--40）→-波形图（右下角）杂乱，医生：信号不行，再深一点---太深（深度--85）→-画面闪白（神经元被过度刺激-→-林辰感到幻肢痛），文字：过深了，退一点---刚好（深度-40-85）→-波形图变清晰，绿色-✅，医生：好，这个通道可以--波形图说明：---用-canvas-绘制类似心电图的波形，但更杂乱（真实神经元放电信号）---信号质量用颜色编码：红色（差）→-黄色（中）→-绿色（好）--choice-point-装饰性（深度滑杆是必经交互，正确深度触发后自动进入意外2）--意外2：电极植入过程中，林辰突然剧烈咳嗽-（真实风险：局麻下患者清醒，可能出现咳嗽呕吐反射）---画面抖动（css-transform-translaterandom）---电极位置偏移（滑杆归零，需要重新调整）---用户需要快速校准重新调整电极位置（滑杆微调）---校准过程中，医生画外音：别动，深呼吸，我们很快就好---用户需要控制呼吸节奏（根据屏幕上浮动的呼吸指示圆，点节奏点击）→-类似节奏游戏-----圆膨胀到最大时点击-→-✅-节奏正确，校准进度增长-----点击时机不对-→-❌-呼吸不对，再来--状态记录：---stateelectrodedepth--最终正确的电极深度（记录用于结局a字幕引用）---statebreathrhythmcorrect--呼吸节奏游戏是否一次通过（truefalse）--交互公式：-滑杆控制深度：---滑杆值-→-深度百分比---深度--40-→-波形图红色杂乱--医生画外音信号不行---深度--85-→-画面闪白--文字过深了--滑杆归零---深度-40-85-→-波形图绿色清晰--医生画外音好，这个通道可以-→-触发-意外2----意外2：咳嗽--呼吸节奏游戏---画面抖动（css-animation-shake）---滑杆归零-→-需要重新调整（滑杆微调模式，增长速度变慢）---呼吸指示圆：canvas-绘制，scale-05→15-循环（周期3秒）---用户在圆-scale-最大时点击-→-节奏正确-→-校准进度-25---点击时机不对（scale--12-或--18）-→-节奏错误-→-文字呼吸不对，再来---校准进度到100（4次正确点击）-→-意外2结束-→-转场-scene_b5--完成标准：---✅-滑杆控制电极深度，反馈正确（波形图--画面闪白）---✅-波形图正确绘制（canvas，信号质量颜色编码：红→黄→绿）---✅-意外2触发（电极深度正确后100触发）---✅-画面抖动--位置偏移正确---✅-呼吸节奏游戏可玩，判定正确（圆-scale-最大时点击--正确）---✅-校准进度到100后正确转场到-scene_b5--技术实现：---滑杆：自定义滑杆--hammerjs-pan---波形图：canvas-绘制，信号质量根据滑杆位置计算（正弦函数--噪声）---画面抖动：css-animation-shake-005s-infinite---呼吸节奏游戏：canvas-绘制呼吸圆（scale-05→15-循环），用户点击时机判断-"><strong>剧本时间</strong>：手术当天，早上8:45
+<strong>操作时长</strong>：约4分钟
+<strong>弧线标签</strong>：<code>[弧线：高潮-3 手术核心]</code>
+#
+<strong>画面描述</strong>：
+大脑表面特写（粉色，有血管搏动），一根微电极从顶部缓缓下降（类似 Neuralink 手术机器人）。
+#
+<strong>文字提示</strong>：
+&gt; &quot;现在植入电极。会在运动皮层放16个电极点，每个比头发丝还细。你需要配合，我们找信号最好的位置。&quot;
+#
+<strong>交互逻辑</strong>：<strong>滑杆控制植入深度</strong>（参考真实流程）
+- 滑杆上 = 浅，下 = 深
+- <strong>太浅</strong>（深度 &lt; 40%）→ 波形图（右下角）杂乱，医生：&quot;信号不行，再深一点&quot;
+- <strong>太深**（深度 &gt; 85%）→ 画面闪白（神经元被过度刺激 → 林辰感到幻肢痛），文字：&quot;过深了，退一点&quot;
+- <strong>刚好</strong>（深度 40%-85%）→ 波形图变清晰，绿色 ✅，医生：&quot;好，这个通道可以&quot;
+#
+<strong>波形图说明</strong>：
+- 用 Canvas 绘制类似心电图的波形，但更杂乱（真实神经元放电信号）
+- 信号质量用颜色编码：红色（差）→ 黄色（中）→ 绿色（好）
+#
+<strong>[CHOICE POINT] 装饰性</strong>（深度滑杆是必经交互，正确深度触发后自动进入意外2）
+#
+<strong>意外2：电极植入过程中，林辰突然剧烈咳嗽</strong>
+（真实风险：局麻下患者清醒，可能出现咳嗽/呕吐反射）
+- 画面抖动（CSS <code>transform: translate(random)</code>）
+- 电极位置偏移（滑杆归零，需要重新调整）
+- 用户需要</strong>快速校准<strong>——重新调整电极位置（滑杆微调）
+- 校准过程中，医生画外音：&quot;别动，深呼吸，我们很快就好&quot;
+- 用户需要</strong>控制呼吸节奏**（根据屏幕上浮动的呼吸指示圆，点节奏点击）→ 类似节奏游戏
+  - 圆膨胀到最大时点击 → ✅ 节奏正确，校准进度增长
+  - 点击时机不对 → ❌ &quot;呼吸不对，再来&quot;
+#
+<strong>状态记录</strong>：
+- <code>state.electrodeDepth</code> — 最终正确的电极深度（记录用于结局A字幕引用）
+- <code>state.breathRhythmCorrect</code> — 呼吸节奏游戏是否一次通过（true/false）
+#
+<strong>交互公式</strong>：
+<code>滑杆控制深度：   滑杆值 → 深度百分比   深度 &lt; 40% → 波形图红色杂乱 + 医生画外音&quot;信号不行&quot;   深度 &gt; 85% → 画面闪白 + 文字&quot;过深了&quot; + 滑杆归零   深度 40%-85% → 波形图绿色清晰 + 医生画外音&quot;好，这个通道可以&quot; → 触发 意外2    意外2：咳嗽 + 呼吸节奏游戏   画面抖动（CSS animation: shake）   滑杆归零 → 需要重新调整（滑杆微调模式，增长速度变慢）   呼吸指示圆：Canvas 绘制，scale 0.5→1.5 循环（周期3秒）   用户在圆 scale 最大时点击 → 节奏正确 → 校准进度 +25%   点击时机不对（scale &lt; 1.2 或 &gt; 1.8） → 节奏错误 → 文字&quot;呼吸不对，再来&quot;   校准进度到100%（4次正确点击） → 意外2结束 → 转场 SCENE_B5</code>
+#
+<strong>完成标准</strong>：
+- ✅ 滑杆控制电极深度，反馈正确（波形图 + 画面闪白）
+- ✅ 波形图正确绘制（Canvas，信号质量颜色编码：红→黄→绿）
+- ✅ 意外2触发（电极深度正确后100%触发）
+- ✅ 画面抖动 + 位置偏移正确
+- ✅ 呼吸节奏游戏可玩，判定正确（圆 scale 最大时点击 = 正确）
+- ✅ 校准进度到100%后正确转场到 <code>SCENE_B5</code>
+#
+<strong>技术实现</strong>：
+- 滑杆：自定义滑杆 + Hammer.js pan
+- 波形图：Canvas 绘制，信号质量根据滑杆位置计算（正弦函数 + 噪声）
+- 画面抖动：CSS <code>animation: shake 0.05s infinite</code>
+- 呼吸节奏游戏：Canvas 绘制呼吸圆（scale 0.5→1.5 循环），用户点击时机判断
+#</h2>
+<h3 id="scene_b5：手术·骨瓣复位--缝合（高潮·下）">SCENE_B5：手术·骨瓣复位 + 缝合（高潮·下）</h3>
+<h1 id="-17"></h1>
+<h2 id="剧本时间：手术当天，上午930-操作时长：约3分钟-弧线标签：弧线：高潮-4-手术收尾--画面描述：-骨瓣复位，医生用钛钉固定。--choice-point-分支性（意外3成功失败影响-statebonefragmentremoved，后续-scene_c2-信号丢失的概率会受影响）--意外3：骨瓣装回去的时候，发现骨窗边缘有碎骨片掉落-（真实风险：颅骨锯开时可能产生碎骨片，需要清理干净再复位）--交互逻辑：用户需要用镊子夹出碎骨片（拖拽操作）---放大视图（点击放大按钮，或双指缩放）---碎骨片很小（3-5px），需要放大才能精准操作---拖拽碎骨片到收集杯（右下角）---操作失败3次（碎骨片掉落次数-≥-3）→-医生决定算了，不影响，装回去-→-statebonefragmentremoved--false-→-字幕提示：⚠️-这可能影响长期稳定性（伏笔，第7幕信号丢失时用）---成功（全部碎骨片拖入收集杯）→-statebonefragmentremoved--true-→-骨瓣复位，缝合动画自动播放（纯观赏，配缓慢的心跳声）--状态记录：---statebonefragmentremoved--意外3是否成功清理碎骨片（truefalse）---statebonefailcount--失败次数（初始0，失败1）--交互公式：-放大视图：点击放大按钮-→-canvas-scale--translate（x2）---或双指缩放（hammerjs-pinch）----镊子操作：canvas-绘制镊子（两段直线，夹角可控，用户拖拽控制）---镊子尖端接近碎骨片（距离--10px）→-碎骨片吸附到镊子尖端---拖拽碎骨片到收集杯（右下角，hittest）→-成功-1---拖拽过程中碎骨片掉落（镊子移动速度过快，加速度--threshold）→-失败-1----失败3次-→-医生画外音算了，不影响，装回去-→-statebonefragmentremoved--false------------→-字幕提示⚠️-这可能影响长期稳定性（伏笔）-成功（全部碎骨片清理）→-statebonefragmentremoved--true------------→-骨瓣复位动画（自动）------------→-缝合动画（svg-路径动画，针线轨迹，stroke-dashoffset）------------→-转场-scene_c1--完成标准：---✅-放大视图可操作（按钮或双指缩放）---✅-镊子可拖拽碎骨片（canvas-绘制镊子--吸附逻辑）---✅-碎骨片掉落判定正确（加速度--threshold-→-失败-1）---✅-失败3次触发医生放弃剧情（statebonefragmentremoved--false--伏笔字幕）---✅-成功后骨瓣复位--缝合动画正确（svg-stroke-dashoffset）---✅-正确转场到-scene_c1--技术实现：---放大视图：canvas-scale--translate---镊子：canvas-绘制镊子（两段直线，夹角可控），用户拖拽控制---碎骨片：canvas-小圆点，拖拽检测（ispointinpath）---缝合动画：svg-路径动画（针线轨迹，stroke-dashoffset）-"><strong>剧本时间</strong>：手术当天，上午9:30
+<strong>操作时长</strong>：约3分钟
+<strong>弧线标签</strong>：<code>[弧线：高潮-4 手术收尾]</code>
+#
+<strong>画面描述</strong>：
+骨瓣复位，医生用钛钉固定。
+#
+<strong>[CHOICE POINT] 分支性</strong>（意外3成功/失败影响 <code>state.boneFragmentRemoved</code>，后续 <code>SCENE_C2</code> 信号丢失的概率会受影响）
+#
+<strong>意外3：骨瓣装回去的时候，发现骨窗边缘有碎骨片掉落</strong>
+（真实风险：颅骨锯开时可能产生碎骨片，需要清理干净再复位）
+#
+<strong>交互逻辑</strong>：用户需要用<strong>镊子夹出碎骨片</strong>（拖拽操作）
+- 放大视图（点击放大按钮，或双指缩放）
+- 碎骨片很小（3-5px），需要放大才能精准操作
+- 拖拽碎骨片到收集杯（右下角）
+- <strong>操作失败3次</strong>（碎骨片掉落次数 ≥ 3）→ 医生决定&quot;算了，不影响，装回去&quot; → <code>state.boneFragmentRemoved = false</code> → 字幕提示：&quot;⚠️ 这可能影响长期稳定性&quot;（伏笔，第7幕信号丢失时用）
+- <strong>成功</strong>（全部碎骨片拖入收集杯）→ <code>state.boneFragmentRemoved = true</code> → 骨瓣复位，缝合动画自动播放（纯观赏，配缓慢的心跳声）
+#
+<strong>状态记录</strong>：
+- <code>state.boneFragmentRemoved</code> — 意外3是否成功清理碎骨片（true/false）
+- <code>state.boneFailCount</code> — 失败次数（初始0，失败+1）
+#
+<strong>交互公式</strong>：
+<code>放大视图：点击&quot;放大&quot;按钮 → Canvas scale + translate（x2）   或双指缩放（Hammer.js pinch）    镊子操作：Canvas 绘制镊子（两段直线，夹角可控，用户拖拽控制）   镊子尖端接近碎骨片（距离 &lt; 10px）→ 碎骨片吸附到镊子尖端   拖拽碎骨片到收集杯（右下角，hitTest）→ 成功 +1   拖拽过程中碎骨片掉落（镊子移动速度过快，加速度 &gt; threshold）→ 失败 +1    失败3次 → 医生画外音&quot;算了，不影响，装回去&quot; → state.boneFragmentRemoved = false            → 字幕提示&quot;⚠️ 这可能影响长期稳定性&quot;（伏笔） 成功（全部碎骨片清理）→ state.boneFragmentRemoved = true            → 骨瓣复位动画（自动）            → 缝合动画（SVG 路径动画，针线轨迹，stroke-dashoffset）            → 转场 SCENE_C1</code>
+#
+<strong>完成标准</strong>：
+- ✅ 放大视图可操作（按钮或双指缩放）
+- ✅ 镊子可拖拽碎骨片（Canvas 绘制镊子 + 吸附逻辑）
+- ✅ 碎骨片掉落判定正确（加速度 &gt; threshold → 失败 +1）
+- ✅ 失败3次触发医生放弃剧情（state.boneFragmentRemoved = false + 伏笔字幕）
+- ✅ 成功后骨瓣复位 + 缝合动画正确（SVG stroke-dashoffset）
+- ✅ 正确转场到 <code>SCENE_C1</code>
+#
+<strong>技术实现</strong>：
+- 放大视图：Canvas <code>scale</code> + <code>translate</code>
+- 镊子：Canvas 绘制镊子（两段直线，夹角可控），用户拖拽控制
+- 碎骨片：Canvas 小圆点，拖拽检测（<code>isPointInPath</code>）
+- 缝合动画：SVG 路径动画（针线轨迹，<code>stroke-dashoffset</code>）
+#</h2>
+<h3 id="scene_c1：第一次动（转折·假胜利）">SCENE_C1：第一次&quot;动&quot;（转折·假胜利）</h3>
+<h1 id="-18"></h1>
+<h2 id="剧本时间：手术后第7天-操作时长：约3分钟-弧线标签：弧线：假胜利---设计意图：这是假胜利用户角色都以为成了，但紧接其后（scene_c2-第21天）信号漂移首次出现，形成中点转折。--画面描述：-康复室，林辰坐在特制轮椅上（有头部支撑），头上多了一个外置连接器（脑机接口的外部盒，真实存在，类似-neuralink-的-behind-the-ear-设备）。面前是屏幕--一个机械手指。--文字提示：--手术完第7天，电极已经稳定。现在试试能不能用想来动手指。集中注意力想动右手食指。--交互逻辑：意念训练（真实-bci-训练流程）---屏幕上有一个进度环，用户需要想着动右手食指---交互设计：长按屏幕（按压力度不代表什么，松手时机代表释放意念）---成功-→-机械手指动了一下，林辰的眼眶红了（canvas-绘制泪光）---失败3次-→-医生说：别急，信号还在调试，需要适应（信号增益自动调高，降低难度）---第5次尝试-→-成功！机械手指弯曲了！林辰说了一句话（用户自己输入，系统记录到-statefirstsuccesswords）--状态记录：---statefirstsuccesswords--第一次动手指时说的话（用户输入，结局a字幕引用）---statec1_attempts--尝试次数--交互公式：-进度环：canvas-绘制，长按增长，松手释放---长按-→-进度环增长（speed--2frame，比手术忍耐快）---松手-→-释放意念-→-判定成功失败-----成功：随机概率（首次概率--30，每失败一次-15，第5次--90）-----失败：机械手指不动--医生画外音别急，再试试------成功-→-机械手指弯曲动画（svg-路径，gsap-控制弯曲）--------→-林辰眼眶红（canvas-绘制泪光）--------→-用户输入框弹出（input-文本框）--------→-输入完成-→-记录-statefirstsuccesswords-→-转场-scene_c2--完成标准：---✅-长按进度环交互正确（增长--松手释放）---✅-成功失败判定正确（概率机制，第5次接近必成功）---✅-失败3次后难度降低（信号增益调高，医生提示）---✅-第5次成功，机械手指弯曲动画正确（svg--gsap）---✅-用户输入第一句话并正确保存到-statefirstsuccesswords---✅-正确转场到-scene_c2--技术实现：---进度环：canvas-绘制，长按增长，松手释放---机械手指：svg-路径，gsap-控制弯曲动画---失败3次后：医生画外音--文字提示，降低难度（信号增益调高）---用户输入：input-文本框，记录到-statefirstsuccesswords--结尾：第一次成功被记录下来。字幕：第1次，距离他能自己吃饭，还有83天。-→-转场-scene_c2（康复蒙太奇）-"><strong>剧本时间</strong>：手术后第7天
+<strong>操作时长</strong>：约3分钟
+<strong>弧线标签</strong>：<code>[弧线：假胜利]</code>
+#
+&gt; <strong>设计意图</strong>：这是&quot;假胜利&quot;——用户/角色都以为&quot;成了&quot;，但紧接其后（SCENE_C2 第21天）信号漂移首次出现，形成中点转折。
+#
+<strong>画面描述</strong>：
+康复室，林辰坐在特制轮椅上（有头部支撑），头上多了一个<strong>外置连接器</strong>（脑机接口的外部盒，真实存在，类似 Neuralink 的 behind-the-ear 设备）。面前是屏幕 + 一个机械手指。
+#
+<strong>文字提示</strong>：
+&gt; &quot;手术完第7天，电极已经稳定。现在试试能不能用&#39;想&#39;来动手指。集中注意力想&#39;动右手食指&#39;。&quot;
+#
+<strong>交互逻辑</strong>：<strong>意念训练</strong>（真实 BCI 训练流程）
+- 屏幕上有一个进度环，用户需要**&quot;想&quot;着动右手食指**
+- 交互设计：长按屏幕（按压力度不代表什么，松手时机代表&quot;释放意念&quot;）
+- 成功 → 机械手指动了一下，林辰的眼眶红了（Canvas 绘制泪光）
+- 失败3次 → 医生说：&quot;别急，信号还在调试，需要适应&quot;（信号增益自动调高，降低难度）
+- <strong>第5次尝试</strong> → 成功！机械手指弯曲了！林辰说了一句话（用户自己输入，系统记录到 <code>state.firstSuccessWords</code>）
+#
+<strong>状态记录</strong>：
+- <code>state.firstSuccessWords</code> — 第一次动手指时说的话（用户输入，结局A字幕引用）
+- <code>state.C1_attempts</code> — 尝试次数
+#
+<strong>交互公式</strong>：
+<code>进度环：Canvas 绘制，长按增长，松手释放   长按 → 进度环增长（speed = 2%/frame，比手术忍耐快）   松手 → 释放&quot;意念&quot; → 判定成功/失败     成功：随机概率（首次概率 = 30%，每失败一次 +15%，第5次 = 90%）     失败：机械手指不动 + 医生画外音&quot;别急，再试试&quot;      成功 → 机械手指弯曲动画（SVG 路径，GSAP 控制弯曲）        → 林辰眼眶红（Canvas 绘制泪光）        → 用户输入框弹出（&lt;input&gt; 文本框）        → 输入完成 → 记录 state.firstSuccessWords → 转场 SCENE_C2</code>
+#
+<strong>完成标准</strong>：
+- ✅ 长按进度环交互正确（增长 + 松手释放）
+- ✅ 成功/失败判定正确（概率机制，第5次接近必成功）
+- ✅ 失败3次后难度降低（信号增益调高，医生提示）
+- ✅ 第5次成功，机械手指弯曲动画正确（SVG + GSAP）
+- ✅ 用户输入第一句话并正确保存到 <code>state.firstSuccessWords</code>
+- ✅ 正确转场到 <code>SCENE_C2</code>
+#
+<strong>技术实现</strong>：
+- 进度环：Canvas 绘制，长按增长，松手释放
+- 机械手指：SVG 路径，GSAP 控制弯曲动画
+- 失败3次后：医生画外音 + 文字提示，降低难度（信号增益调高）
+- 用户输入：<code>&lt;input&gt;</code> 文本框，记录到 <code>state.firstSuccessWords</code>
+#
+<strong>结尾</strong>：第一次成功被记录下来。字幕：&quot;第1次，距离他能自己吃饭，还有83天。&quot; → 转场 <code>SCENE_C2</code>（康复蒙太奇）
+#</h2>
+<h3 id="scene_c2：康复蒙太奇（快进·起伏--中点转折）">SCENE_C2：康复蒙太奇（快进·起伏 + 中点转折）</h3>
+<h1 id="-19"></h1>
+<h2 id="剧本时间：手术后第7天-→-第90天，快进式-操作时长：约5分钟-弧线标签：弧线：中点转折--黑暗时刻--画面描述：-用滑动时间轴的方式展示康复过程（类似视频进度条），每个节点是一个康复里程碑。用户滑动到哪个时间点，就播放那段动画。--时间轴节点：---时间节点--事件--交互--说明--弧线标签-----------------------------------------第7天--第一次意念动手指--长按（已完成，纯回放）--scene_c1-内容回放--假胜利（已发生）---第21天--能控制整只手了--滑杆微调（信号漂移，需要重新校准）--中点转折：第一次出现信号问题--弧线：中点转折---第45天--能拿住杯子了--交互：控制握力（滑杆，太大捏碎，太小拿不住）--成功-→-林辰自己喝了一口水（动画）--弧线：回升---第60天--能自己吃饭了--纯观赏动画（不需要交互）--但画面突然抖动-→-信号再次丢失（黑暗时刻）--弧线：黑暗时刻---第90天--面临选择--交互：用户替他选--选a：再手术调整--选b：接受现状--弧线：抉择--"><strong>剧本时间</strong>：手术后第7天 → 第90天，快进式
+<strong>操作时长</strong>：约5分钟
+<strong>弧线标签</strong>：<code>[弧线：中点转折 + 黑暗时刻]</code>
+#
+<strong>画面描述</strong>：
+用<strong>滑动时间轴</strong>的方式展示康复过程（类似视频进度条），每个节点是一个康复里程碑。用户滑动到哪个时间点，就播放那段动画。
+#
+<strong>时间轴节点</strong>：
+#
+| 时间节点 | 事件 | 交互 | 说明 | 弧线标签 |
+|---------|------|------|------|----------|
+| 第7天 | 第一次意念动手指 | 长按（已完成，纯回放） | <code>SCENE_C1</code> 内容回放 | 假胜利（已发生） |
+| 第21天 | 能控制整只手了 | <strong>滑杆微调</strong>（信号漂移，需要重新校准） | <strong>中点转折</strong>：第一次出现信号问题 | <code>[弧线：中点转折]</code> |
+| 第45天 | 能拿住杯子了 | <strong>交互：控制握力</strong>（滑杆，太大捏碎，太小拿不住） | 成功 → 林辰自己喝了一口水（动画） | <code>[弧线：回升]</code> |
+| 第60天 | 能自己吃饭了 | 纯观赏动画（不需要交互） | 但画面突然抖动 → <strong>信号再次丢失</strong>（黑暗时刻） | <code>[弧线：黑暗时刻]</code> |
+| 第90天 | 面临选择 | <strong>交互：用户替他选</strong> | 选A：再手术调整 / 选B：接受现状 | <code>[弧线：抉择]</code> |
+#</h2>
+<h4 id="scene_c2-1：第21天·信号漂移（中点转折）">SCENE_C2-1：第21天·信号漂移（中点转折）</h4>
+<h1 id="-20"></h1>
+<h2 id="条件：如果-statebonefragmentremoved--false（scene_b5-意外3失败），则信号漂移更严重（校准难度更高）；否则正常难度。--交互：滑杆微调电极增益（不是深度，是信号放大倍数）---增益太低（-30）→-手不动---增益太高（-80）→-手抖（画面抖动--机械手颤抖动画）---刚好（30-80）→-手平稳移动，绿色-✅--choice-point-装饰性（校准是必经交互，但难度受-statebonefragmentremoved-影响）--交互公式：-滑杆控制增益参数（0-100）---增益--30-→-手不动--文字信号太弱，再调高一点---增益--80-→-手抖（css-transform-translaterandom--gsap-random）-文字增益太高了，手在颤---增益-30-80-→-手平稳移动--绿色-✅--文字好了，这个增益可以---连续3秒平稳-→-校准完成-→-转场-c2-2--完成标准：---✅-滑杆控制增益，反馈正确（手不动手抖手平稳）---✅-手抖动动画正确（css--gsap-random）---✅-连续3秒平稳判定正确-→-校准完成---✅-正确转场到-scene_c2-2-"><strong>条件</strong>：如果 <code>state.boneFragmentRemoved === false</code>（SCENE_B5 意外3失败），则信号漂移更严重（校准难度更高）；否则正常难度。
+#
+<strong>交互</strong>：滑杆微调电极增益（不是深度，是信号放大倍数）
+- 增益太低（&lt; 30%）→ 手不动
+- 增益太高（&gt; 80%）→ 手抖（画面抖动 + 机械手颤抖动画）
+- 刚好（30%-80%）→ 手平稳移动，绿色 ✅
+#
+<strong>[CHOICE POINT] 装饰性</strong>（校准是必经交互，但难度受 <code>state.boneFragmentRemoved</code> 影响）
+#
+<strong>交互公式</strong>：
+<code>滑杆控制增益参数（0-100%）   增益 &lt; 30% → 手不动 + 文字&quot;信号太弱，再调高一点&quot;   增益 &gt; 80% → 手抖（CSS transform: translate(random) + GSAP random）+ 文字&quot;增益太高了，手在颤&quot;   增益 30%-80% → 手平稳移动 + 绿色 ✅ + 文字&quot;好了，这个增益可以&quot;   连续3秒平稳 → 校准完成 → 转场 C2-2</code>
+#
+<strong>完成标准</strong>：
+- ✅ 滑杆控制增益，反馈正确（手不动/手抖/手平稳）
+- ✅ 手抖动动画正确（CSS + GSAP random）
+- ✅ 连续3秒平稳判定正确 → 校准完成
+- ✅ 正确转场到 <code>SCENE_C2-2</code>
+#</h2>
+<h4 id="scene_c2-2：第45天·拿杯子">SCENE_C2-2：第45天·拿杯子</h4>
+<h1 id="-21"></h1>
+<h2 id="交互：控制握力---滑杆：左--松，右--紧---太松（-40）→-杯子掉（canvas-杯子下落动画）---太紧（-60）→-杯子捏碎（canvas-碎片动画）---刚好（40-60）→-杯子稳稳拿住，林辰喝水动画--交互公式：-滑杆控制握力（0-100）---握力--40-→-杯子掉落（canvas-物理：重力--碰撞检测）→-文字太松了---握力--60-→-杯子捏碎（canvas-碎片粒子效果）→-文字太紧了---握力-40-60-→-杯子稳稳拿住-→-林辰喝水动画（svg-路径，-gsap）→-文字好了，能拿了！---成功保持2秒-→-完成-→-转场-c2-3--完成标准：---✅-滑杆控制握力，反馈正确（掉碎稳）---✅-杯子物理动画正确（canvas，重力--碰撞）---✅-杯子捏碎粒子效果正确（canvas-粒子系统）---✅-成功保持2秒后正确转场到-scene_c2-3-"><strong>交互</strong>：控制握力
+- 滑杆：左 = 松，右 = 紧
+- 太松（&lt; 40%）→ 杯子掉（Canvas 杯子下落动画）
+- 太紧（&gt; 60%）→ 杯子捏碎（Canvas 碎片动画）
+- 刚好（40%-60%）→ 杯子稳稳拿住，林辰喝水动画
+#
+<strong>交互公式</strong>：
+<code>滑杆控制握力（0-100%）   握力 &lt; 40% → 杯子掉落（Canvas 物理：重力 + 碰撞检测）→ 文字&quot;太松了&quot;   握力 &gt; 60% → 杯子捏碎（Canvas 碎片粒子效果）→ 文字&quot;太紧了&quot;   握力 40%-60% → 杯子稳稳拿住 → 林辰喝水动画（SVG 路径， GSAP）→ 文字&quot;好了，能拿了！&quot;   成功保持2秒 → 完成 → 转场 C2-3</code>
+#
+<strong>完成标准</strong>：
+- ✅ 滑杆控制握力，反馈正确（掉/碎/稳）
+- ✅ 杯子物理动画正确（Canvas，重力 + 碰撞）
+- ✅ 杯子捏碎粒子效果正确（Canvas 粒子系统）
+- ✅ 成功保持2秒后正确转场到 <code>SCENE_C2-3</code>
+#</h2>
+<h4 id="scene_c2-3：第60天·信号丢失（黑暗时刻）">SCENE_C2-3：第60天·信号丢失（黑暗时刻）</h4>
+<h1 id="-22"></h1>
+<h2 id="条件：如果-statebonefragmentremoved--false，则信号丢失更严重（画面抖动更剧烈，文字提示更绝望）；如果-statebleedingfixed--false，则额外显示可能和术中出血有关（伏笔回收）。--画面：林辰在用机械手吃饭，突然画面抖动，机械手停了。--文字提示：--信号丢了。可能是电极移位了，也可能是（医生犹豫）骨窗那边有问题。--伏笔回收：---statebonefragmentremoved--false-→-医生画外音：上次手术骨窗那边有碎骨没清理干净，可能影响了愈合。---statebleedingfixed--false-→-医生画外音：术中出血那次，可能留下了隐患。--choice-point-终点性（信号丢失后，用户面临选择：选a再手术，选b接受现状。这是真分支，影响结局。）--交互：无（纯剧情），用户只能看。增强无力感。--结尾：黑屏，字幕如果是你，你会怎么办？→-转场到-scene_c2-4（第90天选择）-"><strong>条件</strong>：如果 <code>state.boneFragmentRemoved === false</code>，则信号丢失更严重（画面抖动更剧烈，文字提示更绝望）；如果 <code>state.bleedingFixed === false</code>，则额外显示&quot;可能和术中出血有关&quot;（伏笔回收）。
+#
+<strong>画面</strong>：林辰在用机械手吃饭，突然画面抖动，机械手停了。
+#
+<strong>文字提示</strong>：
+&gt; &quot;信号丢了。可能是电极移位了，也可能是……（医生犹豫）骨窗那边有问题。&quot;
+#
+<strong>伏笔回收</strong>：
+- <code>state.boneFragmentRemoved === false</code> → 医生画外音：&quot;上次手术骨窗那边有碎骨没清理干净，可能影响了愈合。&quot;
+- <code>state.bleedingFixed === false</code> → 医生画外音：&quot;术中出血那次，可能留下了隐患。&quot;
+#
+<strong>[CHOICE POINT] 终点性</strong>（信号丢失后，用户面临选择：选A再手术，选B接受现状。这是真分支，影响结局。）
+#
+<strong>交互</strong>：无（纯剧情），用户只能看。增强无力感。
+#
+<strong>结尾</strong>：黑屏，字幕&quot;如果是你，你会怎么办？&quot;→ 转场到 <code>SCENE_C2-4</code>（第90天选择）
+#</h2>
+<h4 id="scene_c2-4：第90天·面临选择（抉择）">SCENE_C2-4：第90天·面临选择（抉择）</h4>
+<h1 id="-23"></h1>
+<h2 id="画面：医生办公室，林辰、妈妈、妹妹都在。--医生：--现在有两个选择。第一，再手术，调整电极位置，清理骨窗。第二，接受现状，用残存信号凑合着用。--choice-point-分支性（这是真分支，选a-→-scene_d1，选b-→-scene_d3）--门控机制：---如果-stateexpectationlevel--70（高期望）且-statebreathrhythmcorrect--true（手术中呼吸节奏一次通过）→-医生会更倾向于推荐再手术（画外音：你的情况，我觉得值得再试一次。）---如果-stateexpectationlevel--30（低期望）→-医生会倾向于推荐接受现状（画外音：你已经很勇敢了，不一定非要再挨一刀。）--交互：用户替林辰选。---选择--跳转--state-记录----------------------------选a：再手术调整--→-scene_d1（二次手术）--statefinalchoice--a---选b：接受现状--→-scene_d3（结局b）--statefinalchoice--b---交互公式：-显示两个选项卡片（css-grid，左右并列）---左边卡片：选a（再手术）→-红色边框（危险感）---右边卡片：选b（接受现状）→-蓝色边框（平静感）-点击选项-→-放大动画-→-确认弹窗（你确定吗？--再确认按钮）---确认-→-记录-statefinalchoice-→-转场对应-scene---取消-→-返回选项卡片--完成标准：---✅-两个选项卡片正确显示（红色再手术，蓝色接受现状）---✅-门控机制正确影响医生画外音（根据-stateexpectationlevel--statebreathrhythmcorrect）---✅-点击选项后正确触发确认弹窗---✅-确认后正确记录-statefinalchoice-并转场-"><strong>画面</strong>：医生办公室，林辰、妈妈、妹妹都在。
+#
+<strong>医生</strong>：
+&gt; &quot;现在有两个选择。第一，再手术，调整电极位置，清理骨窗。第二，接受现状，用残存信号凑合着用。&quot;
+#
+<strong>[CHOICE POINT] 分支性</strong>（这是真分支，选A → SCENE_D1，选B → SCENE_D3）
+#
+<strong>门控机制</strong>：
+- 如果 <code>state.expectationLevel &gt; 70</code>（高期望）且 <code>state.breathRhythmCorrect === true</code>（手术中呼吸节奏一次通过）→ 医生会更倾向于推荐再手术（画外音：&quot;你的情况，我觉得值得再试一次。&quot;）
+- 如果 <code>state.expectationLevel &lt; 30</code>（低期望）→ 医生会倾向于推荐接受现状（画外音：&quot;你已经很勇敢了，不一定非要再挨一刀。&quot;）
+#
+<strong>交互</strong>：用户替林辰选。
+#
+| 选择 | 跳转 | state 记录 |
+|------|------|------------|
+| 选A：再手术调整 | → <code>SCENE_D1</code>（二次手术） | <code>state.finalChoice = &quot;A&quot;</code> |
+| 选B：接受现状 | → <code>SCENE_D3</code>（结局B） | <code>state.finalChoice = &quot;B&quot;</code> |
+#
+<strong>交互公式</strong>：
+<code>显示两个选项卡片（CSS Grid，左右并列）   左边卡片：选A（再手术）→ 红色边框（危险感）   右边卡片：选B（接受现状）→ 蓝色边框（平静感） 点击选项 → 放大动画 → 确认弹窗（&quot;你确定吗？&quot; + 再确认按钮）   确认 → 记录 state.finalChoice → 转场对应 Scene   取消 → 返回选项卡片</code>
+#
+<strong>完成标准</strong>：
+- ✅ 两个选项卡片正确显示（红色=再手术，蓝色=接受现状）
+- ✅ 门控机制正确影响医生画外音（根据 state.expectationLevel + state.breathRhythmCorrect）
+- ✅ 点击选项后正确触发确认弹窗
+- ✅ 确认后正确记录 state.finalChoice 并转场
+#</h2>
+<h3 id="scene_d1：二次手术（结局章节·心理战）">SCENE_D1：二次手术（结局章节·心理战）</h3>
+<h1 id="-24"></h1>
+<h2 id="剧本时间：术后第91天-操作时长：约3分钟-弧线标签：弧线：真高潮--画面描述：-比第一次手术简短（用户已经经历过了，不需要再-full-detail），但重点是心理上的不同林辰这次更害怕，因为知道会发生什么。--文字提示：--第一次手术前，你不知道会怎样。现在你知道了。你还要来一次吗？--交互简化：只保留最关键的操作（电极微调），但增加心理压力模拟---屏幕边缘逐渐变暗（代表绝望感；用-canvas-黑色半透明覆盖层，从边缘向内扩散）---用户需要点击继续才能推进，每次点击都更难（按钮位置随机移动，类似不让你点）---心理压力值（右上角数字，statepsychologicalpressure，初始0，每次点击继续-10）越高，操作越难--状态记录：---statepsychologicalpressure--心理压力值（0-100）---statesecondsurgerysuccess--二次手术是否成功（truefalse，根据用户表现判定）--交互公式：-每次点击继续按钮：---→-statepsychologicalpressure--10---→-按钮位置随机移动（mathrandom--屏幕尺寸）---→-屏幕边缘变暗（canvas-黑色半透明覆盖层，radius--statepsychologicalpressure--3）---→-如果-statepsychologicalpressure--50-→-文字提示你真的还要继续吗？（额外确认）---→-如果-statepsychologicalpressure--80-→-按钮文字变成放弃吧（心理压迫）----用户强行点击（pressure--80-后仍然点击）→-二次手术执行（简化版-scene_b4-电极微调）---→-电极微调成功（简化判定：用户点击确认即成功，不再有呼吸节奏游戏）---→-statesecondsurgerysuccess--true---→-转场-scene_d2（结局a）----如果用户在-pressure--50-后点击放弃-→-statesecondsurgerysuccess--false---→-转场-scene_d3（结局b，但用不同文字：他放弃了第二次机会）--完成标准：---✅-心理压力模拟正确（屏幕边缘变暗--按钮随机移动）---✅-心理压力值正确累积（每次点击-10）---✅-按钮文字动态变化（pressure--80-→-放弃吧）---✅-用户强行点击通过后，二次手术简化执行正确---✅-根据-statesecondsurgerysuccess-正确转场到-d2-或-d3-"><strong>剧本时间</strong>：术后第91天
+<strong>操作时长</strong>：约3分钟
+<strong>弧线标签</strong>：<code>[弧线：真高潮]</code>
+#
+<strong>画面描述</strong>：
+比第一次手术简短（用户已经经历过了，不需要再 full detail），但重点是<strong>心理上的不同</strong>——林辰这次更害怕，因为&quot;知道会发生什么&quot;。
+#
+<strong>文字提示</strong>：
+&gt; &quot;第一次手术前，你不知道会怎样。现在你知道了。你还要来一次吗？&quot;
+#
+<strong>交互简化</strong>：只保留最关键的操作（电极微调），但增加<strong>心理压力模拟</strong>
+- 屏幕边缘逐渐变暗（代表绝望感；用 Canvas 黑色半透明覆盖层，从边缘向内扩散）
+- 用户需要点击&quot;继续&quot;才能推进，每次点击都更难（按钮位置随机移动，类似&quot;不让你点&quot;）
+- 心理压力值（右上角数字，<code>state.psychologicalPressure</code>，初始0，每次点击&quot;继续&quot; +10）越高，操作越难
+#
+<strong>状态记录</strong>：
+- <code>state.psychologicalPressure</code> — 心理压力值（0-100）
+- <code>state.secondSurgerySuccess</code> — 二次手术是否成功（true/false，根据用户表现判定）
+#
+<strong>交互公式</strong>：
+<code>每次点击&quot;继续&quot;按钮：   → state.psychologicalPressure += 10   → 按钮位置随机移动（Math.random() * 屏幕尺寸）   → 屏幕边缘变暗（Canvas 黑色半透明覆盖层，radius = state.psychologicalPressure * 3）   → 如果 state.psychologicalPressure &gt;= 50 → 文字提示&quot;你真的还要继续吗？&quot;（额外确认）   → 如果 state.psychologicalPressure &gt;= 80 → 按钮文字变成&quot;放弃吧&quot;（心理压迫）    用户强行点击（pressure &gt;= 80 后仍然点击）→ 二次手术执行（简化版 SCENE_B4 电极微调）   → 电极微调成功（简化判定：用户点击&quot;确认&quot;即成功，不再有呼吸节奏游戏）   → state.secondSurgerySuccess = true   → 转场 SCENE_D2（结局A）    如果用户在 pressure &gt;= 50 后点击&quot;放弃&quot; → state.secondSurgerySuccess = false   → 转场 SCENE_D3（结局B，但用不同文字：&quot;他放弃了第二次机会&quot;）</code>
+#
+<strong>完成标准</strong>：
+- ✅ 心理压力模拟正确（屏幕边缘变暗 + 按钮随机移动）
+- ✅ 心理压力值正确累积（每次点击 +10）
+- ✅ 按钮文字动态变化（pressure &gt;= 80 → &quot;放弃吧&quot;）
+- ✅ 用户强行点击通过后，二次手术简化执行正确
+- ✅ 根据 state.secondSurgerySuccess 正确转场到 D2 或 D3
+#</h2>
+<h3 id="scene_d2：结局a（真的赢了）">SCENE_D2：结局A（真的赢了）</h3>
+<h1 id="-25"></h1>
+<h2 id="剧本时间：术后第180天-操作时长：约1分钟-弧线标签：弧线：结局-胜利--画面描述：-林辰能用自己的手给妈妈倒一杯水（完整动作，不只是碰一下）。不是机械手，是他自己的手。--最后一帧：-他看着自己的手，说了一句话（用户自己输入，系统记录到-statefinalwords）。--字幕（根据-state-生成）：--脑机接口不是治愈，是重建。科学有边界，但人的意志没有。----林辰，第一次动手指时说：statefirstsuccesswords--choice-point-终点-🔴-故事结束--交互公式：-用户输入框弹出（input-文本框）---→-输入完成-→-记录-statefinalwords---→-显示最后一帧（林辰看着自己的手，canvas-绘制）---→-显示字幕（引用-statefirstsuccesswords）---→-5秒后显示重新开始按钮（重置-state，回到-scene_a1）--完成标准：---✅-林辰用自己的手倒水动画正确（svg-路径，gsap）---✅-用户输入最后一句话并正确保存到-statefinalwords---✅-字幕正确引用-statefirstsuccesswords（第一次动手指时说的话）---✅-5秒后显示重新开始按钮，点击后重置-state-并回到-scene_a1-"><strong>剧本时间</strong>：术后第180天
+<strong>操作时长</strong>：约1分钟
+<strong>弧线标签</strong>：<code>[弧线：结局-胜利]</code>
+#
+<strong>画面描述</strong>：
+林辰能用自己的手给妈妈倒一杯水（完整动作，不只是碰一下）。不是机械手，是<strong>他自己的手</strong>。
+#
+<strong>最后一帧</strong>：
+他看着自己的手，说了一句话（用户自己输入，系统记录到 <code>state.finalWords</code>）。
+#
+<strong>字幕</strong>（根据 <code>state</code> 生成）：
+&gt; &quot;脑机接口不是治愈，是重建。科学有边界，但人的意志没有。&quot;
+&gt;
+&gt; —— 林辰，第一次动手指时说：&quot;<code>state.firstSuccessWords</code>&quot;
+#
+<strong>[CHOICE POINT] 终点</strong> 🔴 故事结束
+#
+<strong>交互公式</strong>：
+<code>用户输入框弹出（&lt;input&gt; 文本框）   → 输入完成 → 记录 state.finalWords   → 显示最后一帧（林辰看着自己的手，Canvas 绘制）   → 显示字幕（引用 state.firstSuccessWords）   → 5秒后显示&quot;重新开始&quot;按钮（重置 state，回到 SCENE_A1）</code>
+#
+<strong>完成标准</strong>：
+- ✅ 林辰用自己的手倒水动画正确（SVG 路径，GSAP）
+- ✅ 用户输入最后一句话并正确保存到 <code>state.finalWords</code>
+- ✅ 字幕正确引用 <code>state.firstSuccessWords</code>（第一次动手指时说的话）
+- ✅ 5秒后显示&quot;重新开始&quot;按钮，点击后重置 state 并回到 <code>SCENE_A1</code>
+#</h2>
+<h3 id="scene_d3：结局b（和解）">SCENE_D3：结局B（和解）</h3>
+<h1 id="-26"></h1>
+<h2 id="剧本时间：术后第180天-操作时长：约1分钟-弧线标签：弧线：结局-和解--画面描述：-林辰用残存信号控制了电动轮椅，能自己去公园。--最后一帧：-他在公园长椅上，阳光照在脸上（canvas-光晕效果）。--字幕（根据-statefinalchoice-生成）：--不是所有的进步都看得见。有些进步，是终于和自己和解了。----他没有再手术，但他重新学会了活着。--choice-point-终点-🔴-故事结束--交互：无（纯观赏）。用户可以长按屏幕截图（自动保存为-canvas-图片下载）。--交互公式：-纯观赏动画（gsap-timeline）---→-公园长椅（canvas-绘制背景）---→-林辰坐在轮椅上（svg-路径）---→-阳光照在脸上（canvas-光晕效果，globalcompositeoperation--screen）---→-字幕渐显---→-长按屏幕（-3秒）→-截图保存（canvastodataurl-→-adownload）---→-显示重新开始按钮（重置-state，回到-scene_a1）--完成标准：---✅-公园长椅画面正确绘制（canvas-背景）---✅-阳光光晕效果正确（canvas，globalcompositeoperation）---✅-字幕正确渐显---✅-长按3秒截图保存功能正确（canvastodataurl）---✅-重新开始按钮正确重置-state-并回到-scene_a1-"><strong>剧本时间</strong>：术后第180天
+<strong>操作时长</strong>：约1分钟
+<strong>弧线标签</strong>：<code>[弧线：结局-和解]</code>
+#
+<strong>画面描述</strong>：
+林辰用残存信号控制了电动轮椅，能自己去公园。
+#
+<strong>最后一帧</strong>：
+他在公园长椅上，阳光照在脸上（Canvas 光晕效果）。
+#
+<strong>字幕</strong>（根据 <code>state.finalChoice</code> 生成）：
+&gt; &quot;不是所有的进步都看得见。有些进步，是终于和自己和解了。&quot;
+&gt;
+&gt; —— 他没有再手术，但他重新学会了&quot;活着&quot;。
+#
+<strong>[CHOICE POINT] 终点</strong> 🔴 故事结束
+#
+<strong>交互</strong>：无（纯观赏）。用户可以长按屏幕截图（自动保存为 Canvas 图片下载）。
+#
+<strong>交互公式</strong>：
+<code>纯观赏动画（GSAP timeline）   → 公园长椅（Canvas 绘制背景）   → 林辰坐在轮椅上（SVG 路径）   → 阳光照在脸上（Canvas 光晕效果，globalCompositeOperation = &quot;screen&quot;）   → 字幕渐显   → 长按屏幕（&gt; 3秒）→ 截图保存（Canvas.toDataURL → a.download）   → 显示&quot;重新开始&quot;按钮（重置 state，回到 SCENE_A1）</code>
+#
+<strong>完成标准</strong>：
+- ✅ 公园长椅画面正确绘制（Canvas 背景）
+- ✅ 阳光光晕效果正确（Canvas，globalCompositeOperation）
+- ✅ 字幕正确渐显
+- ✅ 长按3秒截图保存功能正确（Canvas.toDataURL）
+- ✅ &quot;重新开始&quot;按钮正确重置 state 并回到 <code>SCENE_A1</code>
+#</h2>
+<h2 id="决策审计表（t2-1-交付物）">决策审计表（T2-1 交付物）</h2>
+<h1 id="-27"></h1>
+<table>
+<thead>
+<tr>
+<th>Scene ID</th>
+<th>决策描述</th>
+<th>类型</th>
+<th>是否影响后续</th>
+<th>state 字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SCENE_A3</code></td>
+<td>选择先去哪个子场景（医生/饭桌/查资料）</td>
+<td>装饰性</td>
+<td>否（但记录访问顺序）</td>
+<td><code>state.visitOrder[]</code></td>
+</tr>
+<tr>
+<td><code>SCENE_A3a</code></td>
+<td>期望值滑杆位置</td>
+<td>装饰性</td>
+<td>否（但记录期望值）</td>
+<td><code>state.expectationLevel</code></td>
+</tr>
+<tr>
+<td><code>SCENE_A3b</code></td>
+<td>饭桌选择回应</td>
+<td>装饰性</td>
+<td>否（但记录选择的话）</td>
+<td><code>state.chosenWords</code></td>
+</tr>
+<tr>
+<td><code>SCENE_A3c</code></td>
+<td>卡片匹配</td>
+<td>装饰性</td>
+<td>否（但记录概率）</td>
+<td><code>state.successProbability</code></td>
+</tr>
+<tr>
+<td><code>SCENE_B3</code></td>
+<td>意外1止血成功/失败</td>
+<td><strong>分支性</strong></td>
+<td>是（影响 B5 难度）</td>
+<td><code>state.bleedingFixed</code></td>
+</tr>
+<tr>
+<td><code>SCENE_B4</code></td>
+<td>电极深度 + 呼吸节奏</td>
+<td>装饰性</td>
+<td>否（但记录呼吸是否一次通过）</td>
+<td><code>state.breathRhythmCorrect</code></td>
+</tr>
+<tr>
+<td><code>SCENE_B5</code></td>
+<td>意外3碎骨片清理成功/失败</td>
+<td><strong>分支性</strong></td>
+<td>是（影响 C2 信号丢失概率）</td>
+<td><code>state.boneFragmentRemoved</code></td>
+</tr>
+<tr>
+<td><code>SCENE_C2-4</code></td>
+<td>选A再手术 / 选B接受现状</td>
+<td><strong>分支性</strong></td>
+<td>是（决定结局）</td>
+<td><code>state.finalChoice</code></td>
+</tr>
+<tr>
+<td><code>SCENE_D1</code></td>
+<td>二次手术心理压力点击</td>
+<td>装饰性</td>
+<td>否（但记录心理压力值）</td>
+<td><code>state.psychologicalPressure</code></td>
+</tr>
+<tr>
+<td><code>SCENE_D2/D3</code></td>
+<td>输入最后一句话 / 长按截图</td>
+<td>装饰性</td>
+<td>否（终点）</td>
+<td><code>state.finalWords</code></td>
+</tr>
+<tr>
+<td>#</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>审计结论</strong>：</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li>装饰性选择：7个（正常比例，≥3个 ✅）</li>
+<li>分支性选择：3个（B3意外1、B5意外3、C2-4最终选择）</li>
+<li>无&quot;假分支&quot;（看起来能选其实殊途同归 ✅）</li>
+<li>门控机制：2个（C2-4 医生画外音受 state 影响；C2-1 校准难度受 state 影响 ✅）</li>
+</ul>
+<h1 id="-28"></h1>
+<hr>
+<h2 id="情感弧线标注（t3-1-交付物）">情感弧线标注（T3-1 交付物）</h2>
+<h1 id="-29"></h1>
+<table>
+<thead>
+<tr>
+<th>Scene ID</th>
+<th>弧线标签</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SCENE_A1</code></td>
+<td><code>[弧线：铺垫-1 起因]</code></td>
+<td>情感底色：事故→瘫痪</td>
+</tr>
+<tr>
+<td><code>SCENE_A2</code></td>
+<td><code>[弧线：铺垫-2 现状展示]</code></td>
+<td>引出脑机接口</td>
+</tr>
+<tr>
+<td><code>SCENE_A3</code></td>
+<td><code>[弧线：铺垫-3 决策拉扯]</code></td>
+<td>犹豫、家庭博弈、信息筛查</td>
+</tr>
+<tr>
+<td><code>SCENE_B1</code></td>
+<td><code>[弧线：高潮-1 手术开始前奏]</code></td>
+<td>进手术室，纯感受</td>
+</tr>
+<tr>
+<td><code>SCENE_B2</code></td>
+<td><code>[弧线：高潮-2 手术进行中]</code></td>
+<td>头架固定，忍耐</td>
+</tr>
+<tr>
+<td><code>SCENE_B3</code></td>
+<td><code>[弧线：高潮-2 手术进行中]</code></td>
+<td>开颅 + 意外1</td>
+</tr>
+<tr>
+<td><code>SCENE_B4</code></td>
+<td><code>[弧线：高潮-3 手术核心]</code></td>
+<td>电极植入 + 意外2</td>
+</tr>
+<tr>
+<td><code>SCENE_B5</code></td>
+<td><code>[弧线：高潮-4 手术收尾]</code></td>
+<td>骨瓣复位 + 意外3</td>
+</tr>
+<tr>
+<td><code>SCENE_C1</code></td>
+<td><code>[弧线：假胜利]</code></td>
+<td>第一次动手指，以为&quot;成了&quot;</td>
+</tr>
+<tr>
+<td><code>SCENE_C2-1</code></td>
+<td><code>[弧线：中点转折]</code></td>
+<td>第21天信号漂移首次出现</td>
+</tr>
+<tr>
+<td><code>SCENE_C2-2</code></td>
+<td><code>[弧线：回升]</code></td>
+<td>第45天拿杯子，短暂胜利</td>
+</tr>
+<tr>
+<td><code>SCENE_C2-3</code></td>
+<td><code>[弧线：黑暗时刻]</code></td>
+<td>第60天信号完全丢失</td>
+</tr>
+<tr>
+<td><code>SCENE_C2-4</code></td>
+<td><code>[弧线：抉择]</code></td>
+<td>第90天选A或B</td>
+</tr>
+<tr>
+<td><code>SCENE_D1</code></td>
+<td><code>[弧线：真高潮]</code></td>
+<td>二次手术，心理战</td>
+</tr>
+<tr>
+<td><code>SCENE_D2</code></td>
+<td><code>[弧线：结局-胜利]</code></td>
+<td>真的赢了</td>
+</tr>
+<tr>
+<td><code>SCENE_D3</code></td>
+<td><code>[弧线：结局-和解]</code></td>
+<td>接受现状，和解</td>
+</tr>
+<tr>
+<td>#</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>弧线完整性检查</strong>：</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li>✅ 铺垫 → 冲突升级 → 假胜利 → 中点转折 → 黑暗时刻 → 真高潮 → 结局</li>
+<li>✅ 无缺失阶段</li>
+<li>✅ 假胜利（C1）后有明确中点转折（C2-1），不是温吞的&quot;慢慢发现问题&quot;</li>
+</ul>
+<h1 id="-30"></h1>
+<hr>
+<h2 id="事实核查表（t5-1-交付物）">事实核查表（T5-1 交付物）</h2>
+<h1 id="-31"></h1>
+<table>
+<thead>
+<tr>
+<th>剧本内容</th>
+<th>真实情况</th>
+<th>艺术加工</th>
+<th>是否可接受</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>局麻下手术，患者醒着</td>
+<td>✅ 真实（脑机接口手术通常为局麻，患者清醒以便配合）</td>
+<td>无</td>
+<td>✅ 可接受</td>
+</tr>
+<tr>
+<td>头架固定</td>
+<td>✅ 真实（立体定向手术需要头架固定）</td>
+<td>无</td>
+<td>✅ 可接受</td>
+</tr>
+<tr>
+<td>开颅钻骨窗</td>
+<td>✅ 真实（颅骨钻孔或开骨窗）</td>
+<td>无</td>
+<td>✅ 可接受</td>
+</tr>
+<tr>
+<td>电极植入深度控制</td>
+<td>✅ 真实（手术中需要调整电极深度找最佳信号）</td>
+<td>简化（真实情况更复杂，有多个电极点）</td>
+<td>✅ 可接受（艺术简化）</td>
+</tr>
+<tr>
+<td>局麻下患者咳嗽</td>
+<td>✅ 真实（局麻风险，患者清醒可能出现咳嗽反射）</td>
+<td>无</td>
+<td>✅ 可接受</td>
+</tr>
+<tr>
+<td>骨瓣复位 + 钛钉固定</td>
+<td>✅ 真实</td>
+<td>无</td>
+<td>✅ 可接受</td>
+</tr>
+<tr>
+<td>碎骨片掉落</td>
+<td>✅ 真实（颅骨锯开时可能产生碎骨片）</td>
+<td>无</td>
+<td>✅ 可接受</td>
+</tr>
+<tr>
+<td>术后第7天第一次动手指</td>
+<td>✅ 真实（参考华山医院案例：术后7天可控制机械手）</td>
+<td>无</td>
+<td>✅ 可接受</td>
+</tr>
+<tr>
+<td>信号漂移（术后21天）</td>
+<td>✅ 真实（电极周围胶质疤痕形成，信号衰减，通常2-4周开始出现）</td>
+<td>时间压缩（真实情况可能更晚）</td>
+<td>✅ 可接受（艺术压缩，理由：节奏需要）</td>
+</tr>
+<tr>
+<td>信号完全丢失（术后60天）</td>
+<td>✅ 真实（胶质疤痕严重时会完全丢失信号）</td>
+<td>无</td>
+<td>✅ 可接受</td>
+</tr>
+<tr>
+<td>二次手术调整电极</td>
+<td>✅ 真实（如果信号丢失严重，可以二次手术调整）</td>
+<td>简化（真实二次手术风险更高）</td>
+<td>✅ 可接受（艺术简化）</td>
+</tr>
+<tr>
+<td>#</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>核查结论</strong>：</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li>无违背核心事实的艺术加工 ✅</li>
+<li>艺术压缩（信号漂移时间）有明确理由 ✅</li>
+<li>不可接受的加工：0处</li>
+</ul>
+<h1 id="-32"></h1>
+<hr>
+<h2 id="康复时间线核查表（t5-2-交付物）">康复时间线核查表（T5-2 交付物）</h2>
+<h1 id="-33"></h1>
+<table>
+<thead>
+<tr>
+<th>剧本时间节点</th>
+<th>剧本事件</th>
+<th>真实案例参考</th>
+<th>偏差</th>
+<th>是否可接受</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>术后第7天</td>
+<td>第一次动手指（意念控制机械手指弯曲）</td>
+<td>华山医院案例：术后第5天首次开机训练，意念操控光标；约30天可举杯喝水</td>
+<td>偏快（真实约30天动手指/抓握）</td>
+<td>✅ 可接受（艺术压缩，增强叙事节奏）</td>
+<td>第一次&quot;动&quot;可以是微小动作，不一定是完整抓握</td>
+</tr>
+<tr>
+<td>术后第21天</td>
+<td>信号漂移首次出现（需要重新校准增益）</td>
+<td>真实情况：电极周围胶质疤痕形成，信号衰减通常术后2-4周开始出现</td>
+<td>刚好在边界（21天=3周）</td>
+<td>✅ 可接受（时间点合理）</td>
+<td>剧本设计为&quot;中点转折&quot;，时间点的位置合理</td>
+</tr>
+<tr>
+<td>术后第45天</td>
+<td>能拿住杯子（握力控制）</td>
+<td>华山医院案例：术后约30天可举杯喝水</td>
+<td>偏慢（真实约30天，剧本45天）</td>
+<td>✅ 可接受（保守估计，不影响叙事）</td>
+<td>拿住杯子比&quot;举杯&quot;难度更高，时间稍长是合理的</td>
+</tr>
+<tr>
+<td>术后第60天</td>
+<td>信号完全丢失</td>
+<td>真实情况：信号衰减是渐进的，完全丢失通常发生在术后数月到1年；不一定完全丢失</td>
+<td>偏早</td>
+<td>🟡 可接受但需标注（艺术加工）</td>
+<td>完全丢失是为了叙事冲击感；真实情况更多是&quot;信号变差&quot;而非完全丢失</td>
+</tr>
+<tr>
+<td>术后第90天</td>
+<td>面临选择（再手术/接受现状）</td>
+<td>华山医院案例：术后3个月抓握准确率&gt;90%，未提及再手术</td>
+<td>合理</td>
+<td>✅ 可接受</td>
+<td>再手术在真实案例中非常规，但技术上可行（电极调整/清理疤痕）</td>
+</tr>
+<tr>
+<td>#</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>核查结论</strong>：</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li>时间节点基本符合真实康复节奏，偏差在可接受范围内（艺术压缩/扩张）</li>
+<li>唯一需注意：第60天&quot;信号完全丢失&quot;在真实情况中较少见，更多是&quot;信号衰减&quot;；建议剧本改为&quot;信号严重衰减，成功率降至20%以下&quot;（更真实）</li>
+<li>艺术加工理由：叙事需要明确的&quot;黑暗时刻&quot;节点，完全丢失比&quot;衰减&quot;更有冲击力</li>
+</ul>
+<h1 id="-34"></h1>
+<hr>
+<h2 id="状态管理总表（state-字段清单）">状态管理总表（state 字段清单）</h2>
+<h1 id="-35"></h1>
+<table>
+<thead>
+<tr>
+<th>字段名</th>
+<th>类型</th>
+<th>初始值</th>
+<th>写入场景</th>
+<th>读取场景</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>state.visitOrder</code></td>
+<td>Array</td>
+<td><code>[]</code></td>
+<td>A3a/b/c</td>
+<td>A3 汇合</td>
+<td>记录子场景访问顺序</td>
+</tr>
+<tr>
+<td><code>state.scenesVisited.a/b/c</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>A3a/b/c</td>
+<td>A3 汇合</td>
+<td>记录子场景是否已访问</td>
+</tr>
+<tr>
+<td><code>state.allScenesVisited</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>A3 汇合</td>
+<td>B1</td>
+<td>三场景全部完成标志</td>
+</tr>
+<tr>
+<td><code>state.expectationLevel</code></td>
+<td>Number</td>
+<td><code>0</code></td>
+<td>A3a</td>
+<td>C2-4, D2</td>
+<td>期望值滑杆位置(0-100)</td>
+</tr>
+<tr>
+<td><code>state.expectationCorrect</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>A3a</td>
+<td>A3 独白</td>
+<td>是否拉到中间(30-70%)</td>
+</tr>
+<tr>
+<td><code>state.chosenWords</code></td>
+<td>String</td>
+<td><code>&quot;&quot;</code></td>
+<td>A3b</td>
+<td>A3 独白, C2-4</td>
+<td>饭桌选择的话</td>
+</tr>
+<tr>
+<td><code>state.cardsMatched</code></td>
+<td>Number</td>
+<td><code>0</code></td>
+<td>A3c</td>
+<td>—</td>
+<td>拖入卡片数量</td>
+</tr>
+<tr>
+<td><code>state.successProbability</code></td>
+<td>Number</td>
+<td><code>0</code></td>
+<td>A3c</td>
+<td>—</td>
+<td>筛选后概率（固定55）</td>
+</tr>
+<tr>
+<td><code>state.B2_failCount</code></td>
+<td>Number</td>
+<td><code>0</code></td>
+<td>B2</td>
+<td>B2</td>
+<td>头架固定失败次数</td>
+</tr>
+<tr>
+<td><code>state.B2_difficultyReduced</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>B2</td>
+<td>B2</td>
+<td>是否降低难度</td>
+</tr>
+<tr>
+<td><code>state.bleedingFixed</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>B3</td>
+<td>B5, C2-3</td>
+<td>意外1是否一次成功</td>
+</tr>
+<tr>
+<td><code>state.heartRate</code></td>
+<td>Number</td>
+<td><code>70</code></td>
+<td>B3</td>
+<td>B3</td>
+<td>生命体征（心率）</td>
+</tr>
+<tr>
+<td><code>state.electrodeDepth</code></td>
+<td>Number</td>
+<td><code>0</code></td>
+<td>B4</td>
+<td>—</td>
+<td>最终正确的电极深度</td>
+</tr>
+<tr>
+<td><code>state.breathRhythmCorrect</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>B4</td>
+<td>C2-4</td>
+<td>呼吸节奏游戏是否一次通过</td>
+</tr>
+<tr>
+<td><code>state.boneFragmentRemoved</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>B5</td>
+<td>C2-1, C2-3</td>
+<td>意外3是否成功清理碎骨</td>
+</tr>
+<tr>
+<td><code>state.boneFailCount</code></td>
+<td>Number</td>
+<td><code>0</code></td>
+<td>B5</td>
+<td>—</td>
+<td>意外3 失败次数</td>
+</tr>
+<tr>
+<td><code>state.firstSuccessWords</code></td>
+<td>String</td>
+<td><code>&quot;&quot;</code></td>
+<td>C1</td>
+<td>D2</td>
+<td>第一次动手指时说的话</td>
+</tr>
+<tr>
+<td><code>state.C1_attempts</code></td>
+<td>Number</td>
+<td><code>0</code></td>
+<td>C1</td>
+<td>—</td>
+<td>第一次尝试次数</td>
+</tr>
+<tr>
+<td><code>state.psychologicalPressure</code></td>
+<td>Number</td>
+<td><code>0</code></td>
+<td>D1</td>
+<td>D1</td>
+<td>二次手术心理压力值</td>
+</tr>
+<tr>
+<td><code>state.secondSurgerySuccess</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>D1</td>
+<td>—</td>
+<td>二次手术是否成功</td>
+</tr>
+<tr>
+<td><code>state.finalChoice</code></td>
+<td>String</td>
+<td><code>&quot;&quot;</code></td>
+<td>C2-4</td>
+<td>D1/D3</td>
+<td>选A(再手术)或B(接受现状)</td>
+</tr>
+<tr>
+<td><code>state.finalWords</code></td>
+<td>String</td>
+<td><code>&quot;&quot;</code></td>
+<td>D2</td>
+<td>—</td>
+<td>最后一句话</td>
+</tr>
+<tr>
+<td>#</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="版本记录">版本记录</h2>
+<h1 id="-36"></h1>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修改内容</th>
+<th>修改人</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V1.0</td>
+<td>2026-05-28</td>
+<td>初始版本，8幕完整剧本</td>
+<td>hn + 北辰薇</td>
+</tr>
+<tr>
+<td>V2.0</td>
+<td>2026-05-28</td>
+<td>执行版：重编 Scene ID 体系（T1-1）、标注所有决策点（T1-2）、补时间标注（T4-2）、按脑内漫游格式重排（T4-3）、加入门控机制（T2-2）、调整情感弧线（T3-2/T3-3）</td>
+<td>北辰薇</td>
+</tr>
+<tr>
+<td>#</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<hr>
+<blockquote>
+<p><strong>下一步</strong>：此执行版剧本已包含 T1-1<del>T1-4、T2-1</del>T2-3、T3-1<del>T3-3、T4-1</del>T4-3、T5-1 全部交付物。可以开始按此剧本逐幕生成 SVG/Canvas 代码实现。</p>
+</blockquote>
+
+</body>
+</html>
