@@ -1,0 +1,8 @@
+﻿{
+  "说明": "SVG path 数据集中存储，供各场景程序化绘制复用",
+  "brain_outline": "M 960 540 ...",
+  "head_frame": "M 0 0 ...",
+  "bone_flap": "M 0 0 ...",
+  "electrodes": [],
+  "mechanical_fingers": []
+}
